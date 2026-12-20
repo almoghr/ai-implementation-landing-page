@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" width="800" height="520" fill="none">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="800" y2="520" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#030712"/>
+    </linearGradient>
+    <radialGradient id="g3" cx="50%" cy="35%" r="55%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.2"/>
+      <stop offset="100%" stop-color="#030712" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="520" rx="24" fill="url(#bg3)"/>
+  <rect width="800" height="520" rx="24" fill="url(#g3)"/>
+  <rect x="0.75" y="0.75" width="798.5" height="518.5" rx="23.25" stroke="#1f2937" stroke-width="1.5"/>
+
+  <!-- Team cards -->
+  <g>
+    <rect x="72" y="88" width="200" height="210" rx="20" fill="#111827" stroke="#334155"/>
+    <circle cx="172" cy="148" r="28" fill="#1e1b4b" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="172" cy="142" r="9" fill="#c4b5fd"/>
+    <path d="M156 164c3-8 9-11 16-11s13 3 16 11" stroke="#c4b5fd" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="116" y="198" width="112" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.85"/>
+    <rect x="132" y="218" width="80" height="8" rx="4" fill="#64748b"/>
+    <rect x="104" y="250" width="136" height="12" rx="6" fill="#1f2937"/>
+    <rect x="104" y="250" width="116" height="12" rx="6" fill="#8b5cf6"/>
+  </g>
+  <g>
+    <rect x="300" y="64" width="200" height="234" rx="20" fill="#111827" stroke="#8b5cf6" stroke-width="2"/>
+    <circle cx="400" cy="134" r="32" fill="#064e3b" stroke="#10b981" stroke-width="2"/>
+    <circle cx="400" cy="126" r="10" fill="#6ee7b7"/>
+    <path d="M382 152c4-9 10-12 18-12s14 3 18 12" stroke="#6ee7b7" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="342" y="188" width="116" height="12" rx="6" fill="#e2e8f0" fill-opacity="0.92"/>
+    <rect x="360" y="210" width="80" height="8" rx="4" fill="#64748b"/>
+    <rect x="332" y="246" width="136" height="12" rx="6" fill="#1f2937"/>
+    <rect x="332" y="246" width="136" height="12" rx="6" fill="#10b981"/>
+  </g>
+  <g>
+    <rect x="528" y="88" width="200" height="210" rx="20" fill="#111827" stroke="#334155"/>
+    <circle cx="628" cy="148" r="28" fill="#083344" stroke="#06b6d4" stroke-width="2"/>
+    <circle cx="628" cy="142" r="9" fill="#67e8f9"/>
+    <path d="M612 164c3-8 9-11 16-11s13 3 16 11" stroke="#67e8f9" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="572" y="198" width="112" height="10" rx="5" fill="#e2e8f0" fill-opacity="0.85"/>
+    <rect x="588" y="218" width="80" height="8" rx="4" fill="#64748b"/>
+    <rect x="560" y="250" width="136" height="12" rx="6" fill="#1f2937"/>
+    <rect x="560" y="250" width="102" height="12" rx="6" fill="#22d3ee"/>
+  </g>
+
+  <!-- Playbook checklist bar -->
+  <rect x="72" y="340" width="656" height="104" rx="20" fill="#0b1020" stroke="#334155"/>
+  <g>
+    <circle cx="122" cy="392" r="16" fill="#064e3b" stroke="#10b981"/>
+    <path d="M115 392l5 5 9-10" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="150" y="382" width="104" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.85"/>
+    <rect x="150" y="398" width="72" height="6" rx="3" fill="#475569"/>
+  </g>
+  <g>
+    <circle cx="326" cy="392" r="16" fill="#064e3b" stroke="#10b981"/>
+    <path d="M319 392l5 5 9-10" stroke="#6ee7b7" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="354" y="382" width="104" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.85"/>
+    <rect x="354" y="398" width="72" height="6" rx="3" fill="#475569"/>
+  </g>
+  <g>
+    <circle cx="530" cy="392" r="16" fill="#1e1b4b" stroke="#8b5cf6"/>
+    <path d="M523 392l5 5 9-10" stroke="#c4b5fd" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <rect x="558" y="382" width="120" height="8" rx="4" fill="#e2e8f0" fill-opacity="0.85"/>
+    <rect x="558" y="398" width="84" height="6" rx="3" fill="#475569"/>
+  </g>
+</svg>
