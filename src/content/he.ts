@@ -27,6 +27,10 @@ export const heCopy: LandingCopy = {
       href: "/en",
       ariaLabel: "Switch language to English",
     },
+    themeToggle: {
+      switchToLight: "מעבר למצב בהיר",
+      switchToDark: "מעבר למצב כהה",
+    },
     cta: {
       label: "שיחת היכרות בחינם",
       href: SITE_CONFIG.bookingUrl,

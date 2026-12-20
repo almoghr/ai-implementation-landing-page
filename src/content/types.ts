@@ -1,4 +1,5 @@
 export type Locale = "he" | "en";
+export type Theme = "dark" | "light";
 
 export interface LandingCopy {
   locale: Locale;
@@ -13,6 +14,7 @@ export interface LandingCopy {
   nav: {
     links: { label: string; href: string }[];
     languageSwitcher: { label: string; href: string; ariaLabel: string };
+    themeToggle: { switchToLight: string; switchToDark: string };
     cta: { label: string; href: string };
   };
   hero: {

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { LandingPage } from "@/components/LandingPage";
-import { getCopy, getLocalePath, type Locale } from "@/content";
+import { getCopy, getLocalePath, type Locale, type Theme } from "@/content";
 
 function readLocaleFromLocation(): Locale {
   if (typeof window === "undefined") {
@@ -8,6 +8,17 @@ function readLocaleFromLocation(): Locale {
   }
   const path = window.location.pathname.toLowerCase();
   return path === "/en" || path.startsWith("/en/") ? "en" : "he";
+}
+
+function readInitialTheme(): Theme {
+  if (typeof window === "undefined") {
+    return "dark";
+  }
+  try {
+    return window.localStorage.getItem("theme") === "light" ? "light" : "dark";
+  } catch {
+    return "dark";
+  }
 }
 
 function setMetaContent(selector: string, content: string) {
@@ -19,6 +30,7 @@ function setMetaContent(selector: string, content: string) {
 
 export default function App() {
   const [locale, setLocale] = useState<Locale>(readLocaleFromLocation);
+  const [theme, setTheme] = useState<Theme>(readInitialTheme);
 
   useEffect(() => {
     const handlePopState = () => {
@@ -27,6 +39,15 @@ export default function App() {
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
   }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("dark", theme === "dark");
+    try {
+      window.localStorage.setItem("theme", theme);
+    } catch {
+      // Ignore storage errors (e.g. private browsing restrictions)
+    }
+  }, [theme]);
 
   useEffect(() => {
     const copy = getCopy(locale);
@@ -53,5 +74,16 @@ export default function App() {
     setLocale(nextLocale);
   };
 
-  return <LandingPage locale={locale} onLocaleChange={handleLocaleChange} />;
+  const handleToggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
+  return (
+    <LandingPage
+      locale={locale}
+      theme={theme}
+      onLocaleChange={handleLocaleChange}
+      onToggleTheme={handleToggleTheme}
+    />
+  );
 }

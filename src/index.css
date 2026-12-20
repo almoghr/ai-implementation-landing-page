@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 @theme {
   --font-sans: "Heebo", system-ui, -apple-system, sans-serif;
 }
@@ -7,6 +9,11 @@
 @layer base {
   html {
     scroll-behavior: smooth;
+    background-color: #ffffff;
+    color: #111827;
+  }
+
+  html.dark {
     background-color: #030712;
     color: #ffffff;
   }

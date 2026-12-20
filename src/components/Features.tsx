@@ -9,17 +9,17 @@ export function Features({ copy }: FeaturesProps) {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-20 border-t border-gray-800/80 bg-gray-950 px-4 py-20 sm:px-6 lg:py-28"
+      className="scroll-mt-20 border-t border-gray-200 bg-white px-4 py-20 transition-colors duration-200 sm:px-6 lg:py-28 dark:border-gray-800/80 dark:bg-gray-950"
     >
       <div className="mx-auto max-w-6xl">
         <div className="mx-auto mb-16 max-w-3xl text-center">
-          <p className="mb-3 text-sm font-semibold text-violet-400">
+          <p className="mb-3 text-sm font-semibold text-violet-600 dark:text-violet-400">
             {copy.badge}
           </p>
-          <h2 className="mb-4 text-3xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-white sm:text-4xl">
+          <h2 className="mb-4 text-3xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-gray-900 sm:text-4xl dark:text-white">
             {copy.title}
           </h2>
-          <p className="text-base leading-relaxed text-gray-400 sm:text-lg">
+          <p className="text-base leading-relaxed text-gray-600 sm:text-lg dark:text-gray-400">
             {copy.subtitle}
           </p>
         </div>
@@ -36,22 +36,22 @@ export function Features({ copy }: FeaturesProps) {
                 }`}
               >
                 <div className="w-full text-start lg:w-1/2">
-                  <div className="mb-4 inline-flex items-center rounded-full border border-violet-500/30 bg-violet-500/10 px-3.5 py-1 text-xs font-semibold text-violet-300">
+                  <div className="mb-4 inline-flex items-center rounded-full border border-violet-300/70 bg-violet-50 px-3.5 py-1 text-xs font-semibold text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
                     {step.stepLabel}
                   </div>
-                  <h3 className="mb-4 text-2xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-white sm:text-3xl">
+                  <h3 className="mb-4 text-2xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-gray-900 sm:text-3xl dark:text-white">
                     {step.title}
                   </h3>
-                  <p className="mb-6 text-base leading-relaxed text-gray-300 sm:text-lg">
+                  <p className="mb-6 text-base leading-relaxed text-gray-600 sm:text-lg dark:text-gray-300">
                     {step.description}
                   </p>
                   <ul className="space-y-3">
                     {step.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-3 text-sm leading-relaxed text-gray-300 sm:text-base"
+                        className="flex items-start gap-3 text-sm leading-relaxed text-gray-700 sm:text-base dark:text-gray-300"
                       >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-500/15 text-violet-400">
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-violet-100 text-violet-700 dark:bg-violet-500/15 dark:text-violet-400">
                           <Check className="h-3.5 w-3.5" aria-hidden="true" />
                         </span>
                         <span>{bullet}</span>
@@ -61,7 +61,7 @@ export function Features({ copy }: FeaturesProps) {
                 </div>
 
                 <div className="w-full lg:w-1/2">
-                  <div className="overflow-hidden rounded-2xl border border-gray-800 bg-gray-900 shadow-xl shadow-black/40">
+                  <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-xl shadow-gray-300/50 dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/40">
                     <img
                       src={step.imageSrc}
                       alt={step.imageAlt}

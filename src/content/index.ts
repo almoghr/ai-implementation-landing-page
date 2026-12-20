@@ -1,6 +1,6 @@
 import { enCopy } from "./en";
 import { heCopy } from "./he";
-import type { LandingCopy, Locale } from "./types";
+import type { LandingCopy, Locale, Theme } from "./types";
 
 const DICTIONARIES: Record<Locale, LandingCopy> = {
   he: heCopy,
@@ -15,4 +15,4 @@ export function getLocalePath(locale: Locale): string {
   return locale === "he" ? "/" : "/en";
 }
 
-export type { LandingCopy, Locale };
+export type { LandingCopy, Locale, Theme };

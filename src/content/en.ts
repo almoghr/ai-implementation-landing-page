@@ -27,6 +27,10 @@ export const enCopy: LandingCopy = {
       href: "/",
       ariaLabel: "החלפת שפה לעברית",
     },
+    themeToggle: {
+      switchToLight: "Switch to light mode",
+      switchToDark: "Switch to dark mode",
+    },
     cta: {
       label: "Book a Free Call",
       href: SITE_CONFIG.bookingUrl,

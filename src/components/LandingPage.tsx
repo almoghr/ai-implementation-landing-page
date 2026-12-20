@@ -1,4 +1,4 @@
-import { getCopy, getLocalePath, type Locale } from "@/content";
+import { getCopy, getLocalePath, type Locale, type Theme } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { CtaBanner } from "./CtaBanner";
 import { Faq } from "./Faq";
@@ -11,10 +11,17 @@ import { Testimonials } from "./Testimonials";
 
 interface LandingPageProps {
   locale: Locale;
+  theme: Theme;
   onLocaleChange: (nextLocale: Locale) => void;
+  onToggleTheme: () => void;
 }
 
-export function LandingPage({ locale, onLocaleChange }: LandingPageProps) {
+export function LandingPage({
+  locale,
+  theme,
+  onLocaleChange,
+  onToggleTheme,
+}: LandingPageProps) {
   const copy = getCopy(locale);
   const homeHref = getLocalePath(locale);
 
@@ -43,7 +50,9 @@ export function LandingPage({ locale, onLocaleChange }: LandingPageProps) {
         copy={copy.nav}
         homeHref={homeHref}
         currentLocale={locale}
+        theme={theme}
         onLocaleChange={onLocaleChange}
+        onToggleTheme={onToggleTheme}
       />
       <main>
         <Hero copy={copy.hero} />
