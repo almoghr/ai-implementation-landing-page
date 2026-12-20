@@ -1,4 +1,5 @@
 import type { LandingCopy } from "@/content";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 interface PrestigeFeaturesProps {
   copy: LandingCopy["features"];
@@ -11,7 +12,7 @@ export function PrestigeFeatures({ copy }: PrestigeFeaturesProps) {
       className="scroll-mt-20 border-t border-stone-200 bg-[#F3F1EC] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#0C0C0E]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mb-16 max-w-3xl text-start">
+        <ScrollReveal variant="editorial" className="mb-16 max-w-3xl text-start">
           <div className="mb-4 inline-flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -27,15 +28,19 @@ export function PrestigeFeatures({ copy }: PrestigeFeaturesProps) {
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
             {copy.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="divide-y divide-stone-300/80 border-y border-stone-300/80 dark:divide-stone-800 dark:border-stone-800">
           {copy.steps.map((step, index) => (
-            <article
+            <ScrollReveal
               key={step.stepLabel}
-              id={`step-${index + 1}`}
-              className="grid scroll-mt-28 gap-8 py-12 text-start lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
+              variant="editorial"
+              delayMs={index * 80}
             >
+              <article
+                id={`step-${index + 1}`}
+                className="grid scroll-mt-28 gap-8 py-12 text-start lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
+              >
               <div className="lg:col-span-2">
                 <span
                   dir="ltr"
@@ -71,7 +76,8 @@ export function PrestigeFeatures({ copy }: PrestigeFeaturesProps) {
                   </li>
                 ))}
               </ul>
-            </article>
+              </article>
+            </ScrollReveal>
           ))}
         </div>
       </div>

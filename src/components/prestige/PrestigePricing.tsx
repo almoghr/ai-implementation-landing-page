@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import type { LandingCopy } from "@/content";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 interface PrestigePricingProps {
   copy: LandingCopy["pricing"];
@@ -12,7 +13,10 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
       className="scroll-mt-20 border-t border-stone-200 bg-[#FAF9F6] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#09090B]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
+        <ScrollReveal
+          variant="editorial"
+          className="mx-auto mb-16 max-w-3xl text-center"
+        >
           <div className="mb-4 inline-flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -32,16 +36,21 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
             {copy.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
-          {copy.tiers.map((tier) => {
+          {copy.tiers.map((tier, index) => {
             const isHighlighted = Boolean(tier.highlighted);
 
             return (
-              <div
+              <ScrollReveal
                 key={tier.name}
-                className={`relative flex flex-col rounded-sm p-8 text-start transition-colors sm:p-9 ${
+                variant="editorial"
+                delayMs={index * 90}
+                className="flex"
+              >
+                <div
+                  className={`relative flex w-full flex-col rounded-sm p-8 text-start transition-colors sm:p-9 ${
                   isHighlighted
                     ? "border border-[#9A7B3E]/50 border-t-2 border-t-[#9A7B3E] bg-white shadow-md dark:border-[#C8A96E]/40 dark:border-t-[#C8A96E] dark:bg-[#141311] dark:shadow-none"
                     : "border border-stone-200 bg-white/80 dark:border-stone-800 dark:bg-[#101012]"
@@ -102,7 +111,8 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
                 >
                   {tier.ctaLabel}
                 </a>
-              </div>
+                </div>
+              </ScrollReveal>
             );
           })}
         </div>

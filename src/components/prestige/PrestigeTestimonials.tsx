@@ -1,4 +1,5 @@
 import type { LandingCopy } from "@/content";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 interface PrestigeTestimonialsProps {
   copy: LandingCopy["testimonials"];
@@ -11,7 +12,10 @@ export function PrestigeTestimonials({ copy }: PrestigeTestimonialsProps) {
       className="scroll-mt-20 border-t border-stone-200 bg-[#FAF9F6] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#09090B]"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto mb-10 max-w-3xl text-center">
+        <ScrollReveal
+          variant="editorial"
+          className="mx-auto mb-10 max-w-3xl text-center"
+        >
           <div className="mb-4 inline-flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -31,18 +35,25 @@ export function PrestigeTestimonials({ copy }: PrestigeTestimonialsProps) {
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
             {copy.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="mx-auto mb-12 max-w-3xl rounded-sm border border-[#9A7B3E]/40 border-s-2 border-s-[#9A7B3E] bg-[#F3F1EC] px-5 py-4 text-start text-sm text-stone-700 dark:border-[#C8A96E]/30 dark:border-s-[#C8A96E] dark:bg-[#121214] dark:text-stone-300">
+        <ScrollReveal
+          variant="editorial"
+          delayMs={60}
+          className="mx-auto mb-12 max-w-3xl rounded-sm border border-[#9A7B3E]/40 border-s-2 border-s-[#9A7B3E] bg-[#F3F1EC] px-5 py-4 text-start text-sm text-stone-700 dark:border-[#C8A96E]/30 dark:border-s-[#C8A96E] dark:bg-[#121214] dark:text-stone-300"
+        >
           {copy.placeholderNotice}
-        </div>
+        </ScrollReveal>
 
         <div className="grid gap-6 md:grid-cols-3">
           {copy.items.map((item, idx) => (
-            <figure
+            <ScrollReveal
               key={`${item.role}-${idx}`}
-              className="flex flex-col justify-between rounded-sm border border-dashed border-stone-300 bg-white p-8 text-start dark:border-stone-700 dark:bg-[#101012]"
+              variant="editorial"
+              delayMs={idx * 90}
+              className="flex"
             >
+              <figure className="flex w-full flex-col justify-between rounded-sm border border-dashed border-stone-300 bg-white p-8 text-start dark:border-stone-700 dark:bg-[#101012]">
               <div>
                 <span
                   aria-hidden="true"
@@ -62,7 +73,8 @@ export function PrestigeTestimonials({ copy }: PrestigeTestimonialsProps) {
                   {item.role} · {item.company}
                 </p>
               </figcaption>
-            </figure>
+              </figure>
+            </ScrollReveal>
           ))}
         </div>
       </div>

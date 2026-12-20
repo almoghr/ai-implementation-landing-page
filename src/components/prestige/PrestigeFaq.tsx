@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Plus } from "lucide-react";
 import type { LandingCopy, Locale } from "@/content";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 interface PrestigeFaqProps {
   copy: LandingCopy["faq"];
@@ -37,7 +38,7 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
       />
 
       <div className="mx-auto max-w-3xl">
-        <div className="mb-14 text-center">
+        <ScrollReveal variant="editorial" className="mb-14 text-center">
           <div className="mb-4 inline-flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -57,9 +58,13 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
             {copy.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="divide-y divide-stone-300/90 border-y border-stone-300/90 dark:divide-stone-800 dark:border-stone-800">
+        <ScrollReveal
+          variant="editorial"
+          delayMs={80}
+          className="divide-y divide-stone-300/90 border-y border-stone-300/90 dark:divide-stone-800 dark:border-stone-800"
+        >
           {copy.items.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `prestige-faq-panel-${index}`;
@@ -104,7 +109,7 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
               </div>
             );
           })}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

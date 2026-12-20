@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { LandingCopy, Locale } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { ParallaxLayer } from "../motion/ParallaxLayer";
 
 interface PrestigeHeroProps {
   copy: LandingCopy["hero"];
@@ -15,10 +16,15 @@ export function PrestigeHero({ copy, steps, locale }: PrestigeHeroProps) {
   return (
     <section className="relative overflow-hidden bg-[#FAF9F6] px-5 pt-16 pb-20 transition-colors duration-200 sm:px-8 sm:pt-24 lg:pb-28 dark:bg-[#09090B]">
       {/* Subtle architectural grid lines */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(154,123,62,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(154,123,62,0.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_55%,transparent_100%)] dark:bg-[linear-gradient(to_right,rgba(200,169,110,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(200,169,110,0.05)_1px,transparent_1px)]"
-      />
+      <ParallaxLayer
+        speed={-0.08}
+        className="pointer-events-none absolute inset-0"
+      >
+        <div
+          aria-hidden="true"
+          className="h-full w-full bg-[linear-gradient(to_right,rgba(154,123,62,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(154,123,62,0.06)_1px,transparent_1px)] bg-[size:64px_64px] [mask-image:radial-gradient(ellipse_75%_60%_at_50%_0%,#000_55%,transparent_100%)] dark:bg-[linear-gradient(to_right,rgba(200,169,110,0.05)_1px,transparent_1px),linear-gradient(to_bottom,rgba(200,169,110,0.05)_1px,transparent_1px)]"
+        />
+      </ParallaxLayer>
 
       <div className="relative z-10 mx-auto grid max-w-6xl items-start gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
         {/* Start Column — Editorial Copy */}

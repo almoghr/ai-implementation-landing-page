@@ -1,5 +1,6 @@
 import { getCopy, type Locale, type Theme } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { ScrollProgressBar } from "../motion/ScrollProgressBar";
 import { PrestigeCtaBanner } from "./PrestigeCtaBanner";
 import { PrestigeFaq } from "./PrestigeFaq";
 import { PrestigeFeatures } from "./PrestigeFeatures";
@@ -46,6 +47,7 @@ export function PrestigeLandingPage({
           __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
         }}
       />
+      <ScrollProgressBar variant="prestige" locale={locale} />
       <PrestigeNavbar
         copy={copy.nav}
         homeHref={homeHref}

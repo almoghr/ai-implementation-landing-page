@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { LandingCopy } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { ScrollReveal } from "../motion/ScrollReveal";
 
 interface PrestigeCtaBannerProps {
   copy: LandingCopy["ctaBanner"];
@@ -12,6 +13,7 @@ export function PrestigeCtaBanner({ copy }: PrestigeCtaBannerProps) {
       id="book-call"
       className="scroll-mt-20 border-t border-stone-200 bg-[#F3F1EC] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#0C0C0E]"
     >
+      <ScrollReveal variant="editorial">
       <div className="mx-auto max-w-5xl rounded-sm border border-[#9A7B3E]/40 bg-white p-2 shadow-sm dark:border-[#C8A96E]/35 dark:bg-[#121214] dark:shadow-none">
         <div className="rounded-sm border border-stone-200 px-6 py-14 text-center sm:px-14 sm:py-20 dark:border-stone-800/90">
           <div className="mb-5 inline-flex items-center gap-3">
@@ -68,6 +70,7 @@ export function PrestigeCtaBanner({ copy }: PrestigeCtaBannerProps) {
           </ul>
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }
