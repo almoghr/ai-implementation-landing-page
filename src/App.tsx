@@ -3,7 +3,7 @@ import { LandingPage } from "@/components/LandingPage";
 import { PrestigeLandingPage } from "@/components/prestige/PrestigeLandingPage";
 import { getCopy, type Locale, type Theme } from "@/content";
 
-type RouteVariant = "default" | "prestige";
+type RouteVariant = "default" | "prestige" | "prestige2";
 
 interface RouteState {
   variant: RouteVariant;
@@ -15,6 +15,12 @@ function readRouteFromLocation(): RouteState {
     return { variant: "default", locale: "he" };
   }
   const path = window.location.pathname.toLowerCase();
+  if (path === "/prestige2/en" || path.startsWith("/prestige2/en/")) {
+    return { variant: "prestige2", locale: "en" };
+  }
+  if (path === "/prestige2" || path.startsWith("/prestige2/")) {
+    return { variant: "prestige2", locale: "he" };
+  }
   if (path === "/prestige/en" || path.startsWith("/prestige/en/")) {
     return { variant: "prestige", locale: "en" };
   }
@@ -28,6 +34,9 @@ function readRouteFromLocation(): RouteState {
 }
 
 function buildRoutePath(variant: RouteVariant, locale: Locale): string {
+  if (variant === "prestige2") {
+    return locale === "he" ? "/prestige2" : "/prestige2/en";
+  }
   if (variant === "prestige") {
     return locale === "he" ? "/prestige" : "/prestige/en";
   }
@@ -102,11 +111,28 @@ export default function App() {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
+  if (route.variant === "prestige2") {
+    return (
+      <PrestigeLandingPage
+        key="prestige2"
+        locale={route.locale}
+        theme={theme}
+        routeBase="/prestige2"
+        motionMode="exciting"
+        onLocaleChange={handleLocaleChange}
+        onToggleTheme={handleToggleTheme}
+      />
+    );
+  }
+
   if (route.variant === "prestige") {
     return (
       <PrestigeLandingPage
+        key="prestige"
         locale={route.locale}
         theme={theme}
+        routeBase="/prestige"
+        motionMode="editorial"
         onLocaleChange={handleLocaleChange}
         onToggleTheme={handleToggleTheme}
       />

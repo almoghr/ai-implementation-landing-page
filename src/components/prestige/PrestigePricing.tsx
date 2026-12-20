@@ -1,20 +1,27 @@
 import { Check } from "lucide-react";
 import type { LandingCopy } from "@/content";
-import { ScrollReveal } from "../motion/ScrollReveal";
+import { ScrollReveal, type RevealVariant } from "../motion/ScrollReveal";
+import type { PrestigeMotionMode } from "./PrestigeLandingPage";
 
 interface PrestigePricingProps {
   copy: LandingCopy["pricing"];
+  motionMode?: PrestigeMotionMode;
 }
 
-export function PrestigePricing({ copy }: PrestigePricingProps) {
+export function PrestigePricing({
+  copy,
+  motionMode = "editorial",
+}: PrestigePricingProps) {
+  const isExciting = motionMode === "exciting";
+
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 border-t border-stone-200 bg-[#FAF9F6] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#09090B]"
+      className="scroll-mt-20 overflow-x-clip border-t border-stone-200 bg-[#FAF9F6] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#09090B]"
     >
       <div className="mx-auto max-w-6xl">
         <ScrollReveal
-          variant="editorial"
+          variant={isExciting ? "wipe-start" : "editorial"}
           className="mx-auto mb-16 max-w-3xl text-center"
         >
           <div className="mb-4 inline-flex items-center gap-3">
@@ -41,12 +48,26 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
         <div className="grid gap-6 lg:grid-cols-3 lg:items-stretch">
           {copy.tiers.map((tier, index) => {
             const isHighlighted = Boolean(tier.highlighted);
+            const cardVariant: RevealVariant = isExciting
+              ? index === 0
+                ? "slide-start"
+                : index === 1
+                  ? "zoom-pop"
+                  : "slide-end"
+              : "editorial";
+            const cardDelay = isExciting
+              ? index === 0
+                ? 0
+                : index === 1
+                  ? 130
+                  : 220
+              : index * 90;
 
             return (
               <ScrollReveal
                 key={tier.name}
-                variant="editorial"
-                delayMs={index * 90}
+                variant={cardVariant}
+                delayMs={cardDelay}
                 className="flex"
               >
                 <div

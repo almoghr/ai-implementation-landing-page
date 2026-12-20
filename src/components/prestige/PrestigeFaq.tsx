@@ -2,14 +2,21 @@ import { useState } from "react";
 import { Plus } from "lucide-react";
 import type { LandingCopy, Locale } from "@/content";
 import { ScrollReveal } from "../motion/ScrollReveal";
+import type { PrestigeMotionMode } from "./PrestigeLandingPage";
 
 interface PrestigeFaqProps {
   copy: LandingCopy["faq"];
   locale: Locale;
+  motionMode?: PrestigeMotionMode;
 }
 
-export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
+export function PrestigeFaq({
+  copy,
+  locale,
+  motionMode = "editorial",
+}: PrestigeFaqProps) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const isExciting = motionMode === "exciting";
 
   const faqSchema = {
     "@context": "https://schema.org",
@@ -28,7 +35,7 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 border-t border-stone-200 bg-[#F3F1EC] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#0C0C0E]"
+      className="scroll-mt-20 overflow-x-clip border-t border-stone-200 bg-[#F3F1EC] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#0C0C0E]"
     >
       <script
         type="application/ld+json"
@@ -38,7 +45,10 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
       />
 
       <div className="mx-auto max-w-3xl">
-        <ScrollReveal variant="editorial" className="mb-14 text-center">
+        <ScrollReveal
+          variant={isExciting ? "wipe-start" : "editorial"}
+          className="mb-14 text-center"
+        >
           <div className="mb-4 inline-flex items-center gap-3">
             <span
               aria-hidden="true"
@@ -60,56 +70,111 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
           </p>
         </ScrollReveal>
 
-        <ScrollReveal
-          variant="editorial"
-          delayMs={80}
-          className="divide-y divide-stone-300/90 border-y border-stone-300/90 dark:divide-stone-800 dark:border-stone-800"
-        >
-          {copy.items.map((item, index) => {
-            const isOpen = openIndex === index;
-            const panelId = `prestige-faq-panel-${index}`;
-            const buttonId = `prestige-faq-button-${index}`;
+        {isExciting ? (
+          <div className="divide-y divide-stone-300/90 border-y border-stone-300/90 dark:divide-stone-800 dark:border-stone-800">
+            {copy.items.map((item, index) => {
+              const isOpen = openIndex === index;
+              const panelId = `prestige-faq-panel-${index}`;
+              const buttonId = `prestige-faq-button-${index}`;
 
-            return (
-              <div key={item.question}>
-                <button
-                  id={buttonId}
-                  type="button"
-                  aria-expanded={isOpen}
-                  aria-controls={panelId}
-                  onClick={() => setOpenIndex(isOpen ? null : index)}
-                  className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-start font-serif text-lg font-bold text-[#141413] transition-colors hover:text-[#9A7B3E] sm:text-xl dark:text-stone-100 dark:hover:text-[#C8A96E]"
+              return (
+                <ScrollReveal
+                  key={item.question}
+                  variant={index % 2 === 0 ? "slide-start" : "slide-end"}
+                  delayMs={index * 70}
                 >
-                  <span>{item.question}</span>
-                  <Plus
-                    className={`h-5 w-5 shrink-0 text-[#9A7B3E] transition-transform duration-300 ease-out motion-reduce:transition-none dark:text-[#C8A96E] ${
-                      isOpen ? "rotate-45" : ""
+                  <div>
+                    <button
+                      id={buttonId}
+                      type="button"
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : index)}
+                      className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-start font-serif text-lg font-bold text-[#141413] transition-colors hover:text-[#9A7B3E] sm:text-xl dark:text-stone-100 dark:hover:text-[#C8A96E]"
+                    >
+                      <span>{item.question}</span>
+                      <Plus
+                        className={`h-5 w-5 shrink-0 text-[#9A7B3E] transition-transform duration-300 ease-out motion-reduce:transition-none dark:text-[#C8A96E] ${
+                          isOpen ? "rotate-45" : ""
+                        }`}
+                        aria-hidden="true"
+                      />
+                    </button>
+
+                    <div
+                      id={panelId}
+                      role="region"
+                      aria-labelledby={buttonId}
+                      aria-hidden={!isOpen}
+                      className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                        isOpen
+                          ? "grid-rows-[1fr] opacity-100"
+                          : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden">
+                        <p className="pb-6 pe-8 text-start text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
+                          {item.answer}
+                        </p>
+                      </div>
+                    </div>
+                  </div>
+                </ScrollReveal>
+              );
+            })}
+          </div>
+        ) : (
+          <ScrollReveal
+            variant="editorial"
+            delayMs={80}
+            className="divide-y divide-stone-300/90 border-y border-stone-300/90 dark:divide-stone-800 dark:border-stone-800"
+          >
+            {copy.items.map((item, index) => {
+              const isOpen = openIndex === index;
+              const panelId = `prestige-faq-panel-${index}`;
+              const buttonId = `prestige-faq-button-${index}`;
+
+              return (
+                <div key={item.question}>
+                  <button
+                    id={buttonId}
+                    type="button"
+                    aria-expanded={isOpen}
+                    aria-controls={panelId}
+                    onClick={() => setOpenIndex(isOpen ? null : index)}
+                    className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-start font-serif text-lg font-bold text-[#141413] transition-colors hover:text-[#9A7B3E] sm:text-xl dark:text-stone-100 dark:hover:text-[#C8A96E]"
+                  >
+                    <span>{item.question}</span>
+                    <Plus
+                      className={`h-5 w-5 shrink-0 text-[#9A7B3E] transition-transform duration-300 ease-out motion-reduce:transition-none dark:text-[#C8A96E] ${
+                        isOpen ? "rotate-45" : ""
+                      }`}
+                      aria-hidden="true"
+                    />
+                  </button>
+
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    aria-hidden={!isOpen}
+                    className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
+                      isOpen
+                        ? "grid-rows-[1fr] opacity-100"
+                        : "grid-rows-[0fr] opacity-0"
                     }`}
-                    aria-hidden="true"
-                  />
-                </button>
-
-                <div
-                  id={panelId}
-                  role="region"
-                  aria-labelledby={buttonId}
-                  aria-hidden={!isOpen}
-                  className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out motion-reduce:transition-none ${
-                    isOpen
-                      ? "grid-rows-[1fr] opacity-100"
-                      : "grid-rows-[0fr] opacity-0"
-                  }`}
-                >
-                  <div className="overflow-hidden">
-                    <p className="pb-6 pe-8 text-start text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
-                      {item.answer}
-                    </p>
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-6 pe-8 text-start text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            );
-          })}
-        </ScrollReveal>
+              );
+            })}
+          </ScrollReveal>
+        )}
       </div>
     </section>
   );

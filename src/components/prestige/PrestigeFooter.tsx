@@ -6,6 +6,7 @@ interface PrestigeFooterProps {
   copy: LandingCopy["footer"];
   navCopy: LandingCopy["nav"];
   homeHref: string;
+  routeBase?: "/prestige" | "/prestige2";
   currentLocale: Locale;
   onLocaleChange: (nextLocale: Locale) => void;
 }
@@ -14,11 +15,12 @@ export function PrestigeFooter({
   copy,
   navCopy,
   homeHref,
+  routeBase = "/prestige",
   currentLocale,
   onLocaleChange,
 }: PrestigeFooterProps) {
   const nextLocale: Locale = currentLocale === "he" ? "en" : "he";
-  const switchHref = currentLocale === "he" ? "/prestige/en" : "/prestige";
+  const switchHref = currentLocale === "he" ? `${routeBase}/en` : routeBase;
   const monogram = SITE_CONFIG.brandName.trim().slice(0, 1).toUpperCase();
 
   return (

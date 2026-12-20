@@ -6,6 +6,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 interface PrestigeNavbarProps {
   copy: LandingCopy["nav"];
   homeHref: string;
+  routeBase?: "/prestige" | "/prestige2";
   currentLocale: Locale;
   theme: Theme;
   onLocaleChange: (nextLocale: Locale) => void;
@@ -15,6 +16,7 @@ interface PrestigeNavbarProps {
 export function PrestigeNavbar({
   copy,
   homeHref,
+  routeBase = "/prestige",
   currentLocale,
   theme,
   onLocaleChange,
@@ -22,7 +24,7 @@ export function PrestigeNavbar({
 }: PrestigeNavbarProps) {
   const [activeHash, setActiveHash] = useState<string>("");
   const nextLocale: Locale = currentLocale === "he" ? "en" : "he";
-  const switchHref = currentLocale === "he" ? "/prestige/en" : "/prestige";
+  const switchHref = currentLocale === "he" ? `${routeBase}/en` : routeBase;
   const themeLabel =
     theme === "dark"
       ? copy.themeToggle.switchToLight

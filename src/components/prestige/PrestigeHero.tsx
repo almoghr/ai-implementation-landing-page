@@ -2,14 +2,22 @@ import { ArrowRight } from "lucide-react";
 import type { LandingCopy, Locale } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { ParallaxLayer } from "../motion/ParallaxLayer";
+import type { PrestigeMotionMode } from "./PrestigeLandingPage";
 
 interface PrestigeHeroProps {
   copy: LandingCopy["hero"];
   steps: LandingCopy["features"]["steps"];
   locale: Locale;
+  motionMode?: PrestigeMotionMode;
 }
 
-export function PrestigeHero({ copy, steps, locale }: PrestigeHeroProps) {
+export function PrestigeHero({
+  copy,
+  steps,
+  locale,
+  motionMode = "editorial",
+}: PrestigeHeroProps) {
+  const isExciting = motionMode === "exciting";
   const briefLabel =
     locale === "he" ? "תכנית היישום" : "Engagement Architecture";
 
@@ -17,7 +25,7 @@ export function PrestigeHero({ copy, steps, locale }: PrestigeHeroProps) {
     <section className="relative overflow-hidden bg-[#FAF9F6] px-5 pt-16 pb-20 transition-colors duration-200 sm:px-8 sm:pt-24 lg:pb-28 dark:bg-[#09090B]">
       {/* Subtle architectural grid lines */}
       <ParallaxLayer
-        speed={-0.08}
+        speed={isExciting ? -0.12 : -0.08}
         className="pointer-events-none absolute inset-0"
       >
         <div
@@ -77,64 +85,127 @@ export function PrestigeHero({ copy, steps, locale }: PrestigeHeroProps) {
 
         {/* End Column — Executive Engagement Architecture Brief */}
         <aside className="lg:col-span-5">
-          <div className="rounded-sm border border-stone-300/90 border-t-2 border-t-[#9A7B3E] bg-white p-7 shadow-sm sm:p-9 dark:border-stone-800 dark:border-t-[#C8A96E] dark:bg-[#121214] dark:shadow-none">
-            <div className="mb-6 flex items-center justify-between border-b border-stone-200 pb-4 dark:border-stone-800">
-              <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:text-[#C8A96E]">
-                {briefLabel}
-              </span>
-              <span
-                dir="ltr"
-                className="font-serif text-xs text-stone-500 dark:text-stone-400"
-              >
-                01 — 03
-              </span>
-            </div>
-
-            <ol className="divide-y divide-stone-200 dark:divide-stone-800/90">
-              {steps.map((step, index) => (
-                <li key={step.stepLabel}>
-                  <a
-                    href={`#step-${index + 1}`}
-                    onClick={(e) => {
-                      const target = document.getElementById(
-                        `step-${index + 1}`,
-                      );
-                      if (!target) return;
-                      e.preventDefault();
-                      target.scrollIntoView({
-                        behavior: "smooth",
-                        block: "start",
-                      });
-                    }}
-                    className="group flex items-start gap-4 py-5 transition-colors first:pt-1 last:pb-1"
+          {isExciting ? (
+            <ParallaxLayer speed={-0.06}>
+              <div className="rounded-sm border border-stone-300/90 border-t-2 border-t-[#9A7B3E] bg-white p-7 shadow-sm sm:p-9 dark:border-stone-800 dark:border-t-[#C8A96E] dark:bg-[#121214] dark:shadow-none">
+                <div className="mb-6 flex items-center justify-between border-b border-stone-200 pb-4 dark:border-stone-800">
+                  <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:text-[#C8A96E]">
+                    {briefLabel}
+                  </span>
+                  <span
+                    dir="ltr"
+                    className="font-serif text-xs text-stone-500 dark:text-stone-400"
                   >
-                    <span
-                      dir="ltr"
-                      className="font-serif text-2xl font-bold leading-none text-[#9A7B3E] dark:text-[#C8A96E]"
-                    >
-                      {`0${index + 1}`}
-                    </span>
-                    <div className="text-start">
-                      <h2 className="font-serif text-lg font-bold text-[#141413] transition-colors group-hover:text-[#9A7B3E] dark:text-stone-100 dark:group-hover:text-[#C8A96E]">
-                        {step.title}
-                      </h2>
-                      <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                        {step.bullets[0]}
-                      </p>
-                    </div>
-                  </a>
-                </li>
-              ))}
-            </ol>
+                    01 — 03
+                  </span>
+                </div>
 
-            <div className="mt-6 border-t border-stone-200 pt-5 text-start dark:border-stone-800">
-              <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400">
-                {locale === "he"
-                  ? "ליווי אישי של בעלי עסקים ומנהלי תפעול · עברית ואנגלית"
-                  : "Direct senior-level advisory for SMB leadership · Hebrew & English"}
-              </p>
+                <ol className="divide-y divide-stone-200 dark:divide-stone-800/90">
+                  {steps.map((step, index) => (
+                    <li key={step.stepLabel}>
+                      <a
+                        href={`#step-${index + 1}`}
+                        onClick={(e) => {
+                          const target = document.getElementById(
+                            `step-${index + 1}`,
+                          );
+                          if (!target) return;
+                          e.preventDefault();
+                          target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                          });
+                        }}
+                        className="group flex items-start gap-4 py-5 transition-colors first:pt-1 last:pb-1"
+                      >
+                        <span
+                          dir="ltr"
+                          className="font-serif text-2xl font-bold leading-none text-[#9A7B3E] dark:text-[#C8A96E]"
+                        >
+                          {`0${index + 1}`}
+                        </span>
+                        <div className="text-start">
+                          <h2 className="font-serif text-lg font-bold text-[#141413] transition-colors group-hover:text-[#9A7B3E] dark:text-stone-100 dark:group-hover:text-[#C8A96E]">
+                            {step.title}
+                          </h2>
+                          <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                            {step.bullets[0]}
+                          </p>
+                        </div>
+                      </a>
+                    </li>
+                  ))}
+                </ol>
+
+                <div className="mt-6 border-t border-stone-200 pt-5 text-start dark:border-stone-800">
+                  <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+                    {locale === "he"
+                      ? "ליווי אישי של בעלי עסקים ומנהלי תפעול · עברית ואנגלית"
+                      : "Direct senior-level advisory for SMB leadership · Hebrew & English"}
+                  </p>
+                </div>
+              </div>
+            </ParallaxLayer>
+          ) : (
+            <div className="rounded-sm border border-stone-300/90 border-t-2 border-t-[#9A7B3E] bg-white p-7 shadow-sm sm:p-9 dark:border-stone-800 dark:border-t-[#C8A96E] dark:bg-[#121214] dark:shadow-none">
+              <div className="mb-6 flex items-center justify-between border-b border-stone-200 pb-4 dark:border-stone-800">
+                <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:text-[#C8A96E]">
+                  {briefLabel}
+                </span>
+                <span
+                  dir="ltr"
+                  className="font-serif text-xs text-stone-500 dark:text-stone-400"
+                >
+                  01 — 03
+                </span>
+              </div>
+
+              <ol className="divide-y divide-stone-200 dark:divide-stone-800/90">
+                {steps.map((step, index) => (
+                  <li key={step.stepLabel}>
+                    <a
+                      href={`#step-${index + 1}`}
+                      onClick={(e) => {
+                        const target = document.getElementById(
+                          `step-${index + 1}`,
+                        );
+                        if (!target) return;
+                        e.preventDefault();
+                        target.scrollIntoView({
+                          behavior: "smooth",
+                          block: "start",
+                        });
+                      }}
+                      className="group flex items-start gap-4 py-5 transition-colors first:pt-1 last:pb-1"
+                    >
+                      <span
+                        dir="ltr"
+                        className="font-serif text-2xl font-bold leading-none text-[#9A7B3E] dark:text-[#C8A96E]"
+                      >
+                        {`0${index + 1}`}
+                      </span>
+                      <div className="text-start">
+                        <h2 className="font-serif text-lg font-bold text-[#141413] transition-colors group-hover:text-[#9A7B3E] dark:text-stone-100 dark:group-hover:text-[#C8A96E]">
+                          {step.title}
+                        </h2>
+                        <p className="mt-1.5 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
+                          {step.bullets[0]}
+                        </p>
+                      </div>
+                    </a>
+                  </li>
+                ))}
+              </ol>
+
+              <div className="mt-6 border-t border-stone-200 pt-5 text-start dark:border-stone-800">
+                <p className="text-xs leading-relaxed text-stone-500 dark:text-stone-400">
+                  {locale === "he"
+                    ? "ליווי אישי של בעלי עסקים ומנהלי תפעול · עברית ואנגלית"
+                    : "Direct senior-level advisory for SMB leadership · Hebrew & English"}
+                </p>
+              </div>
             </div>
-          </div>
+          )}
         </aside>
       </div>
     </section>
