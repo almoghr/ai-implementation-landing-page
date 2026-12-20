@@ -12,26 +12,26 @@ interface RouteState {
 
 function readRouteFromLocation(): RouteState {
   if (typeof window === "undefined") {
-    return { variant: "default", locale: "he" };
-  }
-  const path = window.location.pathname.toLowerCase();
-  if (path === "/prestige/en" || path.startsWith("/prestige/en/")) {
-    return { variant: "prestige", locale: "en" };
-  }
-  if (path === "/prestige" || path.startsWith("/prestige/")) {
     return { variant: "prestige", locale: "he" };
   }
-  if (path === "/en" || path.startsWith("/en/")) {
-    return { variant: "default", locale: "en" };
-  }
-  return { variant: "default", locale: "he" };
+  const path = window.location.pathname.toLowerCase().replace(/\/+$/, "") || "/";
+  const under = (prefix: string) => path === prefix || path.startsWith(`${prefix}/`);
+
+  // Classic landing page, kept at /classic
+  if (under("/classic/en")) return { variant: "default", locale: "en" };
+  if (under("/classic")) return { variant: "default", locale: "he" };
+
+  // Prestige is the main site: "/" (Hebrew) and "/en" (English).
+  // Old /prestige links keep working.
+  if (under("/prestige/en") || path === "/en") return { variant: "prestige", locale: "en" };
+  return { variant: "prestige", locale: "he" };
 }
 
 function buildRoutePath(variant: RouteVariant, locale: Locale): string {
   if (variant === "prestige") {
-    return locale === "he" ? "/prestige" : "/prestige/en";
+    return locale === "he" ? "/" : "/en";
   }
-  return locale === "he" ? "/" : "/en";
+  return locale === "he" ? "/classic" : "/classic/en";
 }
 
 function readInitialTheme(): Theme {

@@ -53,7 +53,7 @@ export function ScrollProgressBar({ variant, locale }: ScrollProgressBarProps) {
 
   const barColorClass =
     variant === "prestige"
-      ? "bg-[#9A7B3E] dark:bg-[#C8A96E]"
+      ? "bg-gradient-to-r from-lux-gold-deep via-lux-gold to-lux-gold-light"
       : "bg-gradient-to-r from-violet-600 via-fuchsia-500 to-pink-500";
 
   return (

@@ -4,6 +4,7 @@ export type Theme = "dark" | "light";
 export interface LandingCopy {
   locale: Locale;
   dir: "rtl" | "ltr";
+  ui: UiCopy;
   meta: {
     title: string;
     description: string;
@@ -102,3 +103,69 @@ export interface LandingCopy {
     homeEnCta: string;
   };
 }
+
+/** Interface strings used by components (labels, messages, validation). */
+export interface LegalDoc {
+  title: string;
+  sections: { heading: string; body: string[] }[];
+}
+
+export interface LegalCopy {
+  close: string;
+  updated: string;
+  terms: LegalDoc;
+  privacy: LegalDoc;
+}
+
+export interface UiCopy {
+  skipLink: string;
+  legal: LegalCopy;
+  contact: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    infoTitle: string;
+    name: string;
+    email: string;
+    phone: string;
+    company: string;
+    message: string;
+    consent: string;
+    submit: string;
+    sending: string;
+    required: string;
+    invalidEmail: string;
+    consentRequired: string;
+    success: string;
+    mailto: string;
+    error: string;
+    mailSubject: string;
+    mailLabels: {
+      name: string;
+      email: string;
+      phone: string;
+      company: string;
+      message: string;
+    };
+  };
+  accessibility: {
+    open: string;
+    title: string;
+    close: string;
+    textSize: string;
+    decrease: string;
+    increase: string;
+    contrast: string;
+    links: string;
+    motion: string;
+    reset: string;
+    stepLabels: string[];
+  };
+  carousel: {
+    prev: string;
+    next: string;
+    /** Use {n} and {total} as placeholders. */
+    slide: string;
+  };
+}
+

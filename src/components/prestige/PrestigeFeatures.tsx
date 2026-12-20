@@ -1,3 +1,4 @@
+import { Check, Rocket, Search, Workflow, type LucideIcon } from "lucide-react";
 import type { LandingCopy } from "@/content";
 import { ScrollReveal } from "../motion/ScrollReveal";
 
@@ -5,27 +6,25 @@ interface PrestigeFeaturesProps {
   copy: LandingCopy["features"];
 }
 
+const STEP_ICONS: LucideIcon[] = [Search, Workflow, Rocket];
+
+function StepIcon({ index }: { index: number }) {
+  const Icon = STEP_ICONS[index] ?? Search;
+  return <Icon className="h-5 w-5" aria-hidden="true" />;
+}
+
 export function PrestigeFeatures({ copy }: PrestigeFeaturesProps) {
   return (
     <section
       id="how-it-works"
-      className="scroll-mt-20 overflow-x-clip border-t border-stone-200 bg-[#F3F1EC] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#0C0C0E]"
+      className="scroll-mt-20 overflow-x-clip bg-white px-5 py-14 transition-colors duration-200 sm:px-8 lg:py-20 dark:bg-[#0E0E11]"
     >
       <div className="mx-auto max-w-6xl">
-        <ScrollReveal
-          variant="wipe-start"
-          className="mb-16 max-w-3xl text-start"
-        >
-          <div className="mb-4 inline-flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="h-px w-8 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-            />
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:text-[#C8A96E]">
-              {copy.badge}
-            </span>
-          </div>
-          <h2 className="mb-4 font-serif text-3xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-[#141413] sm:text-4xl dark:text-stone-100">
+        <ScrollReveal variant="wipe-start" className="mb-10 max-w-3xl text-start">
+          <span className="mb-4 inline-flex rounded-full bg-lux-gold/10 px-3.5 py-1 text-xs font-semibold text-lux-gold-deep dark:bg-lux-gold/10 dark:text-lux-gold">
+            {copy.badge}
+          </span>
+          <h2 className="mb-4 text-3xl font-extrabold leading-tight ltr:tracking-tight rtl:tracking-normal text-stone-900 sm:text-4xl dark:text-white">
             {copy.title}
           </h2>
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
@@ -33,68 +32,58 @@ export function PrestigeFeatures({ copy }: PrestigeFeaturesProps) {
           </p>
         </ScrollReveal>
 
-        <div className="divide-y divide-stone-300/80 border-y border-stone-300/80 dark:divide-stone-800 dark:border-stone-800">
-          {copy.steps.map((step, index) => {
-            const leadVariant =
-              index % 2 === 0 ? "slide-start" : "slide-end";
-            const trailVariant =
-              index % 2 === 0 ? "slide-end" : "slide-start";
-
-            return (
-              <article
-                key={step.stepLabel}
-                id={`step-${index + 1}`}
-                className="grid scroll-mt-28 gap-8 py-12 text-start lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
+        <div className="grid gap-6 lg:grid-cols-3">
+          {copy.steps.map((step, index) => (
+            <article
+              key={step.stepLabel}
+              id={`step-${index + 1}`}
+              className="scroll-mt-28"
+            >
+              <ScrollReveal
+                variant="rise"
+                delayMs={index * 120}
+                className="h-full"
               >
-                <ScrollReveal
-                  variant={leadVariant}
-                  className="grid gap-6 lg:col-span-7 lg:grid-cols-7 lg:gap-8"
-                >
-                  <div className="lg:col-span-2">
+                <div className="group flex h-full flex-col rounded-3xl border border-stone-200/80 bg-stone-50/60 p-7 text-start transition-all duration-300 hover:-translate-y-1 hover:border-lux-gold/40 hover:bg-white hover:shadow-xl hover:shadow-black/5 sm:p-8 dark:border-white/10 dark:bg-white/[0.03] dark:hover:border-lux-gold/30 dark:hover:bg-white/[0.05] dark:hover:shadow-black/40">
+                  <div className="mb-6 flex items-center justify-between">
                     <span
                       dir="ltr"
-                      className="block font-serif text-5xl font-normal leading-none text-[#9A7B3E]/90 lg:text-6xl dark:text-[#C8A96E]/90"
+                      className="flex h-12 w-12 items-center justify-center rounded-2xl bg-lux-ink text-lux-gold dark:bg-lux-gold dark:text-lux-ink text-sm font-bold  shadow-md shadow-lux-gold/20"
                     >
-                      {`0${index + 1}`}
+                      <StepIcon index={index} />
                     </span>
-                    <p className="mt-3 text-xs font-medium text-stone-500 dark:text-stone-400">
+                    <span className="rounded-full bg-white px-3 py-1 text-xs font-medium text-stone-600 ring-1 ring-stone-200 dark:bg-white/5 dark:text-stone-300 dark:ring-white/10">
                       {step.stepLabel}
-                    </p>
+                    </span>
                   </div>
 
-                  <div className="lg:col-span-5">
-                    <h3 className="mb-4 font-serif text-2xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-[#141413] sm:text-3xl dark:text-stone-100">
-                      {step.title}
-                    </h3>
-                    <p className="text-base leading-relaxed text-stone-600 dark:text-stone-400">
-                      {step.description}
-                    </p>
-                  </div>
-                </ScrollReveal>
+                  <h3 className="mb-3 text-xl font-bold text-stone-900 sm:text-2xl dark:text-white">
+                    {step.title}
+                  </h3>
+                  <p className="mb-6 text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
+                    {step.description}
+                  </p>
 
-                <ScrollReveal
-                  variant={trailVariant}
-                  delayMs={120}
-                  className="lg:col-span-5 lg:pt-2"
-                >
-                  <ul className="space-y-4">
+                  <ul className="mt-auto space-y-3 border-t border-stone-200 pt-6 dark:border-white/10">
                     {step.bullets.map((bullet) => (
                       <li
                         key={bullet}
-                        className="flex items-start gap-3 text-sm leading-relaxed text-stone-700 sm:text-base dark:text-stone-300"
+                        className="flex items-start gap-3 text-sm leading-relaxed text-stone-700 dark:text-stone-300"
                       >
-                        <span
-                          aria-hidden="true"
-                          className="mt-2.5 h-px w-4 shrink-0 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-                        />
+                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-lux-gold/15 dark:bg-lux-gold/20">
+                          <Check
+                            className="h-3 w-3 text-lux-gold-deep dark:text-lux-gold"
+                            aria-hidden="true"
+                          />
+                        </span>
                         <span>{bullet}</span>
                       </li>
                     ))}
                   </ul>
-                </ScrollReveal>
-              </article>
-            );
-          })}
+                </div>
+              </ScrollReveal>
+            </article>
+          ))}
         </div>
       </div>
     </section>
