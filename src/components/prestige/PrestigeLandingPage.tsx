@@ -10,13 +10,9 @@ import { PrestigeNavbar } from "./PrestigeNavbar";
 import { PrestigePricing } from "./PrestigePricing";
 import { PrestigeTestimonials } from "./PrestigeTestimonials";
 
-export type PrestigeMotionMode = "editorial" | "exciting";
-
 interface PrestigeLandingPageProps {
   locale: Locale;
   theme: Theme;
-  routeBase?: "/prestige" | "/prestige2";
-  motionMode?: PrestigeMotionMode;
   onLocaleChange: (nextLocale: Locale) => void;
   onToggleTheme: () => void;
 }
@@ -24,13 +20,11 @@ interface PrestigeLandingPageProps {
 export function PrestigeLandingPage({
   locale,
   theme,
-  routeBase = "/prestige",
-  motionMode = "editorial",
   onLocaleChange,
   onToggleTheme,
 }: PrestigeLandingPageProps) {
   const copy = getCopy(locale);
-  const homeHref = locale === "he" ? routeBase : `${routeBase}/en`;
+  const homeHref = locale === "he" ? "/prestige" : "/prestige/en";
 
   const organizationSchema = {
     "@context": "https://schema.org",
@@ -57,7 +51,6 @@ export function PrestigeLandingPage({
       <PrestigeNavbar
         copy={copy.nav}
         homeHref={homeHref}
-        routeBase={routeBase}
         currentLocale={locale}
         theme={theme}
         onLocaleChange={onLocaleChange}
@@ -68,26 +61,17 @@ export function PrestigeLandingPage({
           copy={copy.hero}
           steps={copy.features.steps}
           locale={locale}
-          motionMode={motionMode}
         />
-        <PrestigeFeatures copy={copy.features} motionMode={motionMode} />
-        <PrestigePricing copy={copy.pricing} motionMode={motionMode} />
-        <PrestigeFaq
-          copy={copy.faq}
-          locale={locale}
-          motionMode={motionMode}
-        />
-        <PrestigeTestimonials
-          copy={copy.testimonials}
-          motionMode={motionMode}
-        />
-        <PrestigeCtaBanner copy={copy.ctaBanner} motionMode={motionMode} />
+        <PrestigeFeatures copy={copy.features} />
+        <PrestigePricing copy={copy.pricing} />
+        <PrestigeFaq copy={copy.faq} locale={locale} />
+        <PrestigeTestimonials copy={copy.testimonials} />
+        <PrestigeCtaBanner copy={copy.ctaBanner} />
       </main>
       <PrestigeFooter
         copy={copy.footer}
         navCopy={copy.nav}
         homeHref={homeHref}
-        routeBase={routeBase}
         currentLocale={locale}
         onLocaleChange={onLocaleChange}
       />

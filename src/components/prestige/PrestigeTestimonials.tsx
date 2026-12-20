@@ -1,18 +1,11 @@
 import type { LandingCopy } from "@/content";
 import { ScrollReveal, type RevealVariant } from "../motion/ScrollReveal";
-import type { PrestigeMotionMode } from "./PrestigeLandingPage";
 
 interface PrestigeTestimonialsProps {
   copy: LandingCopy["testimonials"];
-  motionMode?: PrestigeMotionMode;
 }
 
-export function PrestigeTestimonials({
-  copy,
-  motionMode = "editorial",
-}: PrestigeTestimonialsProps) {
-  const isExciting = motionMode === "exciting";
-
+export function PrestigeTestimonials({ copy }: PrestigeTestimonialsProps) {
   return (
     <section
       id="testimonials"
@@ -20,7 +13,7 @@ export function PrestigeTestimonials({
     >
       <div className="mx-auto max-w-6xl">
         <ScrollReveal
-          variant={isExciting ? "wipe-start" : "editorial"}
+          variant="wipe-start"
           className="mx-auto mb-10 max-w-3xl text-center"
         >
           <div className="mb-4 inline-flex items-center gap-3">
@@ -45,7 +38,7 @@ export function PrestigeTestimonials({
         </ScrollReveal>
 
         <ScrollReveal
-          variant={isExciting ? "slide-end" : "editorial"}
+          variant="slide-end"
           delayMs={60}
           className="mx-auto mb-12 max-w-3xl rounded-sm border border-[#9A7B3E]/40 border-s-2 border-s-[#9A7B3E] bg-[#F3F1EC] px-5 py-4 text-start text-sm text-stone-700 dark:border-[#C8A96E]/30 dark:border-s-[#C8A96E] dark:bg-[#121214] dark:text-stone-300"
         >
@@ -54,20 +47,13 @@ export function PrestigeTestimonials({
 
         <div className="grid gap-6 md:grid-cols-3">
           {copy.items.map((item, idx) => {
-            const cardVariant: RevealVariant = isExciting
-              ? idx === 0
+            const cardVariant: RevealVariant =
+              idx === 0
                 ? "slide-start"
                 : idx === 1
                   ? "zoom-pop"
-                  : "slide-end"
-              : "editorial";
-            const cardDelay = isExciting
-              ? idx === 0
-                ? 0
-                : idx === 1
-                  ? 110
-                  : 200
-              : idx * 90;
+                  : "slide-end";
+            const cardDelay = idx === 0 ? 0 : idx === 1 ? 110 : 200;
 
             return (
               <ScrollReveal
