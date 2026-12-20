@@ -275,7 +275,8 @@
         "phone": "Phone",
         "company": "Company",
         "message": "Message"
-      }
+      },
+      "whatsapp": "WhatsApp"
     },
     "accessibility": {
       "open": "Open accessibility menu",

@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from "react";
-import { AlertCircle, CheckCircle2, Loader2, Mail, Phone, Send } from "lucide-react";
+import { AlertCircle, Check, CheckCircle2, Loader2, Mail, MessageCircle, Phone, Send } from "lucide-react";
 import { getCopy, type Locale } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { ScrollReveal } from "../motion/ScrollReveal";
@@ -20,6 +20,8 @@ interface ContactValues {
 
 type ContactErrors = Partial<Record<"name" | "email" | "message" | "consent", string>>;
 type SubmitStatus = "idle" | "sending" | "success" | "mailto" | "error";
+
+const whatsappNumber = SITE_CONFIG.contactPhone.replace(/\D/g, "");
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -175,6 +177,21 @@ export function PrestigeContactForm({ locale }: PrestigeContactFormProps) {
                     <span dir="ltr">{SITE_CONFIG.contactPhone}</span>
                   </a>
                 </li>
+                <li>
+                  <a
+                    href={`https://wa.me/${whatsappNumber}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-3 transition-colors hover:text-lux-gold-deep dark:hover:text-lux-gold"
+                  >
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-lux-gold/15 text-lux-gold-deep dark:text-lux-gold">
+                      <MessageCircle className="h-4 w-4" aria-hidden="true" />
+                    </span>
+                    <span>
+                      {copy.whatsapp} <span dir="ltr">{SITE_CONFIG.contactPhone}</span>
+                    </span>
+                  </a>
+                </li>
               </ul>
             </aside>
           </ScrollReveal>
@@ -289,16 +306,27 @@ export function PrestigeContactForm({ locale }: PrestigeContactFormProps) {
                 </div>
 
                 <div className="sm:col-span-2">
-                  <label className="flex items-start gap-3 text-sm text-stone-700 dark:text-stone-300">
-                    <input
-                      type="checkbox"
-                      name="consent"
-                      checked={values.consent}
-                      onChange={(e) => setField("consent", e.target.checked)}
-                      aria-invalid={Boolean(errors.consent)}
-                      aria-describedby={describedBy("consent")}
-                      className="mt-0.5 h-4 w-4 shrink-0 rounded border-stone-300 text-lux-gold-deep focus:ring-lux-gold dark:border-white/20 dark:bg-white/5"
-                    />
+                  <label className="group flex cursor-pointer items-start gap-3 text-sm leading-6 text-stone-700 dark:text-stone-300">
+                    <span className="relative mt-0.5 h-5 w-5 shrink-0">
+                      <input
+                        type="checkbox"
+                        name="consent"
+                        checked={values.consent}
+                        onChange={(e) => setField("consent", e.target.checked)}
+                        aria-invalid={Boolean(errors.consent)}
+                        aria-describedby={describedBy("consent")}
+                        className="peer sr-only"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="block h-5 w-5 rounded-md border border-stone-300 bg-white transition-all duration-200 group-hover:border-lux-gold peer-checked:border-lux-ink peer-checked:bg-lux-ink peer-focus-visible:ring-2 peer-focus-visible:ring-lux-gold/40 peer-focus-visible:ring-offset-2 peer-focus-visible:ring-offset-white peer-aria-[invalid=true]:border-red-500 dark:border-white/20 dark:bg-white/5 dark:peer-checked:border-lux-gold dark:peer-checked:bg-lux-gold dark:peer-focus-visible:ring-offset-[#111115]"
+                      />
+                      <Check
+                        aria-hidden="true"
+                        strokeWidth={3}
+                        className="pointer-events-none absolute inset-0 m-auto h-3.5 w-3.5 scale-50 text-white opacity-0 transition-all duration-200 peer-checked:scale-100 peer-checked:opacity-100 dark:text-lux-ink"
+                      />
+                    </span>
                     <span>{copy.consent}</span>
                   </label>
                   {fieldError("consent")}

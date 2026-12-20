@@ -140,6 +140,7 @@ export interface UiCopy {
     mailto: string;
     error: string;
     mailSubject: string;
+    whatsapp: string;
     mailLabels: {
       name: string;
       email: string;
