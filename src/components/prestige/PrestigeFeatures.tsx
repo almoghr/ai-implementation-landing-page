@@ -33,7 +33,8 @@ export function PrestigeFeatures({ copy }: PrestigeFeaturesProps) {
           {copy.steps.map((step, index) => (
             <article
               key={step.stepLabel}
-              className="grid gap-8 py-12 text-start lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
+              id={`step-${index + 1}`}
+              className="grid scroll-mt-28 gap-8 py-12 text-start lg:grid-cols-12 lg:items-start lg:gap-12 lg:py-16"
             >
               <div className="lg:col-span-2">
                 <span
