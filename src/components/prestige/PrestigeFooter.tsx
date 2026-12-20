@@ -1,5 +1,5 @@
-import { Globe, Mail, Phone } from "lucide-react";
-import type { LandingCopy, Locale } from "@/content";
+import { Globe, Mail, MessageCircle, Phone } from "lucide-react";
+import { getCopy, type LandingCopy, type Locale } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 
 interface PrestigeFooterProps {
@@ -20,6 +20,8 @@ export function PrestigeFooter({
   onOpenLegal,
 }: PrestigeFooterProps) {
   const nextLocale: Locale = currentLocale === "he" ? "en" : "he";
+  const whatsappNumber = SITE_CONFIG.contactPhone.replace(/\D/g, "");
+  const whatsappLabel = getCopy(currentLocale).ui.contact.whatsapp;
   const switchHref = currentLocale === "he" ? "/en" : "/";
 
   return (
@@ -112,6 +114,19 @@ export function PrestigeFooter({
                 >
                   <Phone className="h-4 w-4 shrink-0 text-lux-gold-deep dark:text-lux-gold" aria-hidden="true" />
                   <span dir="ltr">{SITE_CONFIG.contactPhone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={`https://wa.me/${whatsappNumber}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-lux-gold-deep dark:hover:text-lux-gold"
+                >
+                  <MessageCircle className="h-4 w-4 shrink-0 text-lux-gold-deep dark:text-lux-gold" aria-hidden="true" />
+                  <span>
+                    {whatsappLabel} <span dir="ltr">{SITE_CONFIG.contactPhone}</span>
+                  </span>
                 </a>
               </li>
               <li className="pt-2">
