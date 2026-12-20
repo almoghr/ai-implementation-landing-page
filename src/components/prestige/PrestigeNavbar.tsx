@@ -161,8 +161,8 @@ export function PrestigeNavbar({
           />
         </a>
 
-        {/* Desktop section pill: only at widths where all labels fit on one line */}
-        <div className="hidden items-center gap-1 rounded-full border border-stone-200 bg-white/80 p-1 shadow-sm lg:flex dark:border-white/10 dark:bg-white/5">
+        {/* Desktop section pill: only at widths where all six labels fit on one line */}
+        <div className="hidden items-center gap-1 rounded-full border border-stone-200 bg-white/80 p-1 shadow-sm xl:flex dark:border-white/10 dark:bg-white/5">
           {copy.links.map((link) => {
             const isActive = activeHash === link.href;
             return (
@@ -229,7 +229,7 @@ export function PrestigeNavbar({
       </div>
 
       {/* Section strip for tablet & mobile */}
-      <div className="flex items-center gap-1.5 overflow-x-auto border-t border-stone-200/70 px-4 py-2 lg:hidden dark:border-white/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <div className="flex items-center gap-1.5 overflow-x-auto border-t border-stone-200/70 px-4 py-2 xl:hidden dark:border-white/10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
         {copy.links.map((link) => {
           const isActive = activeHash === link.href;
           return (

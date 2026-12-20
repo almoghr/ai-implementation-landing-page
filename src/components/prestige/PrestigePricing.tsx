@@ -95,41 +95,22 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
                   </div>
 
                   <div
-                    className={`mb-6 flex flex-wrap items-baseline gap-2 border-b pb-6 ${
+                    className={`mb-8 flex flex-wrap items-baseline gap-2 border-b pb-6 ${
                       isHighlighted
                         ? "border-white/20"
                         : "border-stone-200 dark:border-white/10"
                     }`}
                   >
                     <span
-                      className={`text-4xl font-extrabold ${
-                        isHighlighted ? "text-white" : "text-stone-900 dark:text-white"
+                      className={`text-xl font-bold sm:text-2xl ${
+                        isHighlighted
+                          ? "text-lux-gold-light"
+                          : "text-stone-900 dark:text-white"
                       }`}
                     >
                       {tier.price}
                     </span>
-                    {tier.period && (
-                      <span
-                        className={`text-sm ${
-                          isHighlighted
-                            ? "text-stone-300"
-                            : "text-stone-500 dark:text-stone-400"
-                        }`}
-                      >
-                        {tier.period}
-                      </span>
-                    )}
                   </div>
-
-                  <p
-                    className={`mb-6 text-sm leading-relaxed ${
-                      isHighlighted
-                        ? "text-stone-200"
-                        : "text-stone-600 dark:text-stone-400"
-                    }`}
-                  >
-                    {tier.description}
-                  </p>
 
                   <ul className="mb-8 flex-1 space-y-3.5">
                     {tier.features.map((feature) => (

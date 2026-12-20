@@ -17,6 +17,8 @@ export interface LandingCopy {
     languageSwitcher: { label: string; href: string; ariaLabel: string };
     themeToggle: { switchToLight: string; switchToDark: string };
     cta: { label: string; href: string };
+    /** Section links shown on the prestige page (includes the new sections). */
+    prestigeLinks: { label: string; href: string }[];
   };
   hero: {
     badge: string;
@@ -27,6 +29,34 @@ export interface LandingCopy {
     secondaryCta: string;
     microCopy: string;
     visualAlt: string;
+  };
+  solutions: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    items: { title: string; description: string }[];
+  };
+  calculator: {
+    badge: string;
+    title: string;
+    subtitle: string;
+    costMode: { label: string; monthly: string; hourly: string };
+    inputs: Record<
+      "employees" | "weeklyHours" | "savingRate" | "monthlyCost" | "hourlyCost" | "hoursPerMonth",
+      CalculatorField
+    >;
+    derivedHourlyLabel: string;
+    errors: Record<"empty" | "negative" | "invalid" | "notInteger" | "outOfRange" | "zeroHours", string>;
+    estimateBadge: string;
+    results: Record<"monthlyHours" | "monthlyValue" | "annualValue", CalculatorField>;
+    ctaLabel: string;
+    disclaimer: string;
+  };
+  about: {
+    badge: string;
+    title: string;
+    intro: string[];
+    strengths: string[];
   };
   features: {
     badge: string;
@@ -52,7 +82,7 @@ export interface LandingCopy {
       tagline: string;
       price: string;
       period?: string;
-      description: string;
+      description?: string;
       features: string[];
       ctaLabel: string;
       ctaHref: string;
@@ -105,6 +135,12 @@ export interface LandingCopy {
 }
 
 /** Interface strings used by components (labels, messages, validation). */
+export interface CalculatorField {
+  label: string;
+  unit: string;
+  help?: string;
+}
+
 export interface LegalDoc {
   title: string;
   sections: { heading: string; body: string[] }[];

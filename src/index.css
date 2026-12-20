@@ -97,3 +97,53 @@
   0%, 100% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.8; }
   50% { transform: translate3d(4%, 3%, 0) scale(1.08); opacity: 1; }
 }
+
+/* Savings calculator sliders: gold thumb that reads on the dark calculator panel. */
+.calc-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 2px solid #0b0d12;
+  background: linear-gradient(135deg, #e4cc9a, #c9a96e);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.25);
+  transition: transform 150ms ease;
+}
+
+.calc-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.calc-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid #0b0d12;
+  background: linear-gradient(135deg, #e4cc9a, #c9a96e);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calc-slider:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+}
+
+/* Scroll reveals start hidden. Printing must never show blank sections, so force every revealed block visible. */
+@media print {
+  .prestige-page [class*="opacity-0"] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}

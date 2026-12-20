@@ -34,7 +34,33 @@
     },
     "cta": {
       "label": "Book a Free Call"
-    }
+    },
+    "prestigeLinks": [
+      {
+        "label": "Solutions",
+        "href": "#solutions"
+      },
+      {
+        "label": "Savings calculator",
+        "href": "#calculator"
+      },
+      {
+        "label": "About",
+        "href": "#about"
+      },
+      {
+        "label": "How It Works",
+        "href": "#how-it-works"
+      },
+      {
+        "label": "Pricing",
+        "href": "#pricing"
+      },
+      {
+        "label": "FAQ",
+        "href": "#faq"
+      }
+    ]
   },
   "hero": {
     "badge": "Practical AI for SMBs (5–100 employees)",
@@ -92,52 +118,52 @@
   "pricing": {
     "badge": "Pricing & Engagements",
     "title": "Start with the engagement that fits your business today",
-    "subtitle": "Final scope depends on the number of workflows and tools involved. Placeholder pricing below will be replaced with tailored proposals.",
-    "popularBadge": "Most Popular",
-    "disclaimer": "Prices shown are placeholders (excluding applicable taxes) and do not constitute a binding quote. Final terms are scoped after your discovery call.",
+    "subtitle": "Every plan is tailored to your business, the scope of your processes, and the tools you already use. We'll book an intro call and come back with a structured proposal.",
+    "popularBadge": "Recommended",
+    "disclaimer": "The proposal is set after the intro call, once we understand your business needs.",
     "tiers": [
       {
-        "name": "AI Audit & Roadmap",
-        "tagline": "One-time diagnostic & action plan",
-        "price": "₪X",
-        "period": "one-time",
-        "description": "Ideal for owners who want clarity on the highest-ROI workflows before committing to full implementation.",
+        "name": "AI Discovery",
+        "tagline": "Business diagnostic & roadmap",
+        "price": "Custom quote",
         "features": [
-          "Mapping of up to 5 core business workflows",
-          "Existing tool readiness & data privacy review",
-          "Prioritized implementation roadmap by business impact",
-          "Executive summary & walkthrough session with leadership"
+          "Mapping of business processes",
+          "Identifying AI opportunities",
+          "Reviewing existing systems",
+          "Estimating savings potential",
+          "Building a tailored work plan"
         ],
-        "ctaLabel": "Book an Audit Call"
+        "ctaLabel": "Book a discovery session",
+        "ctaHref": "#contact"
       },
       {
-        "name": "Implementation & Automation",
-        "tagline": "Done-for-you build & onboarding",
-        "price": "₪X",
-        "period": "/mo or project-based",
-        "description": "Our core engagement: we design, integrate, test, and roll out custom AI workflows—plus train your team.",
+        "name": "AI Transformation",
+        "tagline": "Full development & implementation",
+        "price": "Custom quote",
         "features": [
-          "Everything in AI Audit & Roadmap",
-          "Custom AI workflows integrated into your existing tools",
-          "Access controls, approval steps & privacy guardrails",
-          "Hands-on team training and clear operational playbooks",
-          "Close support throughout the initial rollout period"
+          "Everything in the Discovery plan",
+          "Custom AI solution development",
+          "Building automations and AI agents",
+          "Integration with existing systems",
+          "Testing, staff training & rollout"
         ],
-        "ctaLabel": "Book a Consultation",
+        "ctaLabel": "Let's check the fit for your project",
+        "ctaHref": "#contact",
         "highlighted": true
       },
       {
-        "name": "Ongoing AI Partner",
-        "tagline": "Retainer for continuous optimization",
-        "price": "Custom",
-        "description": "For growing businesses that want an ongoing partner to optimize existing workflows, ship new automations, and onboard new hires.",
+        "name": "AI Partner",
+        "tagline": "Ongoing AI partner for your business",
+        "price": "Custom quote",
         "features": [
-          "Continuous monitoring and tuning of live automations",
-          "New workflow builds as operational needs evolve",
-          "Guidance on emerging AI tools and model updates",
-          "Onboarding sessions for new staff & advisory support"
+          "Maintenance and improvement of existing processes",
+          "Developing new automations",
+          "Adapting to new AI technologies",
+          "Training and professional support",
+          "Performance monitoring and continuous improvement"
         ],
-        "ctaLabel": "Talk to Us"
+        "ctaLabel": "Talk to us about an ongoing partnership",
+        "ctaHref": "#contact"
       }
     ]
   },
@@ -429,5 +455,115 @@
         ]
       }
     }
+  },
+  "solutions": {
+    "badge": "AI business solutions",
+    "title": "AI solutions for your business",
+    "subtitle": "Every solution is built around a real business process, so the technology serves the work instead of adding another system to manage.",
+    "items": [
+      {
+        "title": "Smart AI agents",
+        "description": "Carry out business tasks and processes with intelligent agents."
+      },
+      {
+        "title": "Business automation",
+        "description": "Connect systems and reduce manual work."
+      },
+      {
+        "title": "Smart customer service",
+        "description": "Automatic, intelligent responses to customer inquiries."
+      },
+      {
+        "title": "Document processing",
+        "description": "Extract information, analyze, and produce documents."
+      },
+      {
+        "title": "Sales & marketing",
+        "description": "Manage leads and automate your sales processes."
+      },
+      {
+        "title": "Organizational knowledge",
+        "description": "Smart search across your business information and documents."
+      }
+    ]
+  },
+  "calculator": {
+    "badge": "Savings calculator",
+    "title": "How much could AI save your business?",
+    "subtitle": "Move the sliders and see, in real time, how many hours of manual work you could free up every month.",
+    "costMode": {
+      "label": "How would you like to enter employee cost?",
+      "monthly": "Monthly cost",
+      "hourly": "Hourly cost"
+    },
+    "inputs": {
+      "employees": {
+        "label": "Number of employees",
+        "unit": "employees"
+      },
+      "weeklyHours": {
+        "label": "Weekly manual work hours per employee",
+        "unit": "hours per week"
+      },
+      "savingRate": {
+        "label": "Estimated time-saving percentage",
+        "unit": "%"
+      },
+      "monthlyCost": {
+        "label": "Monthly employer cost per employee",
+        "unit": "NIS per month",
+        "help": "Includes salary, employer contributions, and benefits."
+      },
+      "hourlyCost": {
+        "label": "Hourly employee cost",
+        "unit": "NIS per hour",
+        "help": "Includes salary, employer contributions, and benefits."
+      },
+      "hoursPerMonth": {
+        "label": "Working hours per month (for the hourly rate)",
+        "unit": "hours",
+        "help": "Default: 182 hours. Adjust to match the actual work schedule."
+      }
+    },
+    "derivedHourlyLabel": "Calculated hourly cost",
+    "errors": {
+      "empty": "Please enter a value",
+      "negative": "Negative values are not allowed",
+      "invalid": "Please enter a valid number",
+      "zeroHours": "Working hours must be greater than zero",
+      "notInteger": "Please enter a whole number",
+      "outOfRange": "Please enter a value between {min} and {max}"
+    },
+    "estimateBadge": "Productivity estimate, not guaranteed financial savings",
+    "results": {
+      "monthlyHours": {
+        "label": "Monthly hours saved",
+        "unit": "hours"
+      },
+      "monthlyValue": {
+        "label": "Monthly value of time saved",
+        "unit": "NIS"
+      },
+      "annualValue": {
+        "label": "Annual value of time saved",
+        "unit": "NIS"
+      }
+    },
+    "ctaLabel": "Discover how to save in your business",
+    "disclaimer": "Results show the value of freed-up working time: a productivity estimate, not guaranteed financial savings. Freed-up time does not necessarily translate into lower expenses. The calculation excludes implementation and maintenance costs."
+  },
+  "about": {
+    "badge": "About us",
+    "title": "Technology meets the business world",
+    "intro": [
+      "AI2Business was born from the combination of software development, business thinking, and artificial intelligence.",
+      "We believe technology should serve the business, not the other way around. That is why we don't stop at recommending existing AI tools. We define, develop, and implement solutions tailored to the unique needs of each business."
+    ],
+    "strengths": [
+      "Professional software development experience",
+      "Business and financial understanding",
+      "Custom AI solution development",
+      "Professional support from scoping through implementation"
+    ]
   }
 }

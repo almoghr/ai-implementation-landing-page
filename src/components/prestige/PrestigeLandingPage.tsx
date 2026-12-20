@@ -14,6 +14,9 @@ import { PrestigeHero } from "./PrestigeHero";
 import { PrestigeLegalDialog, type LegalKind } from "./PrestigeLegalDialog";
 import { PrestigeNavbar } from "./PrestigeNavbar";
 import { PrestigePricing } from "./PrestigePricing";
+import { PrestigeSolutions } from "./PrestigeSolutions";
+import { PrestigeSavingsCalculator } from "./PrestigeSavingsCalculator";
+import { PrestigeAbout } from "./PrestigeAbout";
 
 interface PrestigeLandingPageProps {
   locale: Locale;
@@ -61,7 +64,11 @@ export function PrestigeLandingPage({
       </a>
       <ScrollProgressBar variant="prestige" locale={locale} />
       <PrestigeNavbar
-        copy={{ ...copy.nav, cta: { ...copy.nav.cta, href: SITE_CONFIG.prestigeContactHref } }}
+        copy={{
+          ...copy.nav,
+          links: copy.nav.prestigeLinks,
+          cta: { ...copy.nav.cta, href: SITE_CONFIG.prestigeContactHref },
+        }}
         homeHref={homeHref}
         currentLocale={locale}
         theme={theme}
@@ -70,6 +77,9 @@ export function PrestigeLandingPage({
       />
       <main id="main-content" tabIndex={-1} className="outline-none">
         <PrestigeHero copy={copy.hero} />
+        <PrestigeSolutions copy={copy.solutions} />
+        <PrestigeSavingsCalculator copy={copy.calculator} locale={locale} />
+        <PrestigeAbout copy={copy.about} />
         <PrestigeFeatures copy={copy.features} />
         <PrestigePricing copy={copy.pricing} />
         <PrestigeFaq copy={copy.faq} locale={locale} />
@@ -79,7 +89,7 @@ export function PrestigeLandingPage({
       </main>
       <PrestigeFooter
         copy={copy.footer}
-        navCopy={copy.nav}
+        navCopy={{ ...copy.nav, links: copy.nav.prestigeLinks }}
         homeHref={homeHref}
         currentLocale={locale}
         onLocaleChange={onLocaleChange}
