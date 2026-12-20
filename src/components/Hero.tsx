@@ -1,6 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import type { LandingCopy } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { ParallaxLayer } from "./motion/ParallaxLayer";
 
 interface HeroProps {
   copy: LandingCopy["hero"];
@@ -13,10 +14,15 @@ export function Hero({ copy }: HeroProps) {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-gradient-to-b from-violet-100/70 via-white/30 to-transparent dark:from-violet-900/25 dark:via-gray-950/10 dark:to-transparent"
       />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-44 start-1/2 h-[560px] w-[560px] ltr:-translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-600/20"
-      />
+      <ParallaxLayer
+        speed={-0.16}
+        className="pointer-events-none absolute -top-44 start-1/2 h-[560px] w-[560px] ltr:-translate-x-1/2 rtl:translate-x-1/2"
+      >
+        <div
+          aria-hidden="true"
+          className="h-full w-full rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-600/20"
+        />
+      </ParallaxLayer>
 
       <div className="relative z-10 mx-auto max-w-5xl text-center">
         <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-violet-300/70 bg-violet-50 px-4 py-1.5 text-sm font-medium text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
@@ -62,17 +68,19 @@ export function Hero({ copy }: HeroProps) {
           {copy.microCopy}
         </p>
 
-        <div className="mx-auto mt-12 max-w-4xl overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-2xl shadow-gray-300/60 sm:mt-16 dark:border-gray-800 dark:bg-gray-900/60 dark:shadow-violet-950/40">
-          <img
-            src="/images/hero-ai-workflow.svg"
-            alt={copy.visualAlt}
-            width={960}
-            height={540}
-            fetchPriority="high"
-            decoding="async"
-            className="h-auto w-full"
-          />
-        </div>
+        <ParallaxLayer speed={-0.05} className="mx-auto mt-12 max-w-4xl sm:mt-16">
+          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-2xl shadow-gray-300/60 dark:border-gray-800 dark:bg-gray-900/60 dark:shadow-violet-950/40">
+            <img
+              src="/images/hero-ai-workflow.svg"
+              alt={copy.visualAlt}
+              width={960}
+              height={540}
+              fetchPriority="high"
+              decoding="async"
+              className="h-auto w-full"
+            />
+          </div>
+        </ParallaxLayer>
       </div>
     </section>
   );

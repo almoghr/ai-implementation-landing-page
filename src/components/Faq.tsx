@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import type { LandingCopy, Locale } from "@/content";
+import { ScrollReveal } from "./motion/ScrollReveal";
 
 interface FaqProps {
   copy: LandingCopy["faq"];
@@ -37,7 +38,7 @@ export function Faq({ copy, locale }: FaqProps) {
       />
 
       <div className="mx-auto max-w-3xl">
-        <div className="mb-12 text-center">
+        <ScrollReveal variant="rise" className="mb-12 text-center">
           <p className="mb-3 text-sm font-semibold text-violet-600 dark:text-violet-400">
             {copy.badge}
           </p>
@@ -47,9 +48,9 @@ export function Faq({ copy, locale }: FaqProps) {
           <p className="text-base leading-relaxed text-gray-600 sm:text-lg dark:text-gray-400">
             {copy.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
-        <div className="space-y-3">
+        <ScrollReveal variant="rise" delayMs={80} className="space-y-3">
           {copy.items.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `faq-panel-${index}`;
@@ -101,7 +102,7 @@ export function Faq({ copy, locale }: FaqProps) {
               </div>
             );
           })}
-        </div>
+        </ScrollReveal>
       </div>
     </section>
   );

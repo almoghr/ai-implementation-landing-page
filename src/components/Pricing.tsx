@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import type { LandingCopy } from "@/content";
+import { ScrollReveal } from "./motion/ScrollReveal";
 
 interface PricingProps {
   copy: LandingCopy["pricing"];
@@ -12,7 +13,7 @@ export function Pricing({ copy }: PricingProps) {
       className="scroll-mt-20 border-t border-gray-200 bg-gray-50 px-4 py-20 transition-colors duration-200 sm:px-6 lg:py-28 dark:border-gray-800/80 dark:bg-gray-900/40"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto mb-14 max-w-3xl text-center">
+        <ScrollReveal variant="rise" className="mx-auto mb-14 max-w-3xl text-center">
           <p className="mb-3 text-sm font-semibold text-violet-600 dark:text-violet-400">
             {copy.badge}
           </p>
@@ -22,16 +23,21 @@ export function Pricing({ copy }: PricingProps) {
           <p className="text-base leading-relaxed text-gray-600 sm:text-lg dark:text-gray-400">
             {copy.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="grid gap-8 lg:grid-cols-3 lg:items-stretch">
-          {copy.tiers.map((tier) => {
+          {copy.tiers.map((tier, index) => {
             const isHighlighted = Boolean(tier.highlighted);
 
             return (
-              <div
+              <ScrollReveal
                 key={tier.name}
-                className={`relative flex flex-col rounded-2xl p-8 text-start transition-colors ${
+                variant="rise"
+                delayMs={index * 100}
+                className="flex"
+              >
+                <div
+                  className={`relative flex w-full flex-col rounded-2xl p-8 text-start transition-colors ${
                   isHighlighted
                     ? "border-2 border-violet-500 bg-violet-50/70 shadow-lg shadow-violet-500/10 ring-4 ring-violet-500/15 dark:bg-violet-950/50 dark:shadow-none dark:ring-violet-500/20"
                     : "border border-gray-200 bg-white shadow-sm dark:border-gray-800 dark:bg-gray-900 dark:shadow-none"
@@ -92,7 +98,8 @@ export function Pricing({ copy }: PricingProps) {
                 >
                   {tier.ctaLabel}
                 </a>
-              </div>
+                </div>
+              </ScrollReveal>
             );
           })}
         </div>

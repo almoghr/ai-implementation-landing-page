@@ -1,6 +1,8 @@
 import { ArrowRight, Check } from "lucide-react";
 import type { LandingCopy } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
+import { ParallaxLayer } from "./motion/ParallaxLayer";
+import { ScrollReveal } from "./motion/ScrollReveal";
 
 interface CtaBannerProps {
   copy: LandingCopy["ctaBanner"];
@@ -12,11 +14,17 @@ export function CtaBanner({ copy }: CtaBannerProps) {
       id="book-call"
       className="scroll-mt-20 border-t border-gray-200 bg-white px-4 py-20 transition-colors duration-200 sm:px-6 lg:py-28 dark:border-gray-800/80 dark:bg-gray-950"
     >
+      <ScrollReveal variant="scale">
       <div className="relative mx-auto max-w-5xl overflow-hidden rounded-3xl border border-violet-300/70 bg-gradient-to-br from-violet-50 via-white to-fuchsia-50/70 px-6 py-14 text-center shadow-xl shadow-violet-200/50 sm:px-12 sm:py-20 dark:border-violet-500/30 dark:from-violet-950/80 dark:via-gray-900 dark:to-gray-950 dark:shadow-2xl dark:shadow-violet-950/40">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute -top-24 start-1/2 h-72 w-72 ltr:-translate-x-1/2 rtl:translate-x-1/2 rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/20"
-        />
+        <ParallaxLayer
+          speed={-0.1}
+          className="pointer-events-none absolute -top-24 start-1/2 h-72 w-72 ltr:-translate-x-1/2 rtl:translate-x-1/2"
+        >
+          <div
+            aria-hidden="true"
+            className="h-full w-full rounded-full bg-violet-400/20 blur-3xl dark:bg-violet-500/20"
+          />
+        </ParallaxLayer>
 
         <div className="relative z-10 mx-auto max-w-3xl">
           <p className="mb-3 text-sm font-semibold text-violet-700 dark:text-violet-300">
@@ -62,6 +70,7 @@ export function CtaBanner({ copy }: CtaBannerProps) {
           </ul>
         </div>
       </div>
+      </ScrollReveal>
     </section>
   );
 }

@@ -1,5 +1,6 @@
 import { Check } from "lucide-react";
 import type { LandingCopy } from "@/content";
+import { ScrollReveal } from "./motion/ScrollReveal";
 
 interface FeaturesProps {
   copy: LandingCopy["features"];
@@ -12,7 +13,7 @@ export function Features({ copy }: FeaturesProps) {
       className="scroll-mt-20 border-t border-gray-200 bg-white px-4 py-20 transition-colors duration-200 sm:px-6 lg:py-28 dark:border-gray-800/80 dark:bg-gray-950"
     >
       <div className="mx-auto max-w-6xl">
-        <div className="mx-auto mb-16 max-w-3xl text-center">
+        <ScrollReveal variant="rise" className="mx-auto mb-16 max-w-3xl text-center">
           <p className="mb-3 text-sm font-semibold text-violet-600 dark:text-violet-400">
             {copy.badge}
           </p>
@@ -22,7 +23,7 @@ export function Features({ copy }: FeaturesProps) {
           <p className="text-base leading-relaxed text-gray-600 sm:text-lg dark:text-gray-400">
             {copy.subtitle}
           </p>
-        </div>
+        </ScrollReveal>
 
         <div className="space-y-16 lg:space-y-24">
           {copy.steps.map((step, index) => {
@@ -35,7 +36,7 @@ export function Features({ copy }: FeaturesProps) {
                   isReversed ? "lg:flex-row-reverse" : ""
                 }`}
               >
-                <div className="w-full text-start lg:w-1/2">
+                <ScrollReveal variant="rise" className="w-full text-start lg:w-1/2">
                   <div className="mb-4 inline-flex items-center rounded-full border border-violet-300/70 bg-violet-50 px-3.5 py-1 text-xs font-semibold text-violet-700 dark:border-violet-500/30 dark:bg-violet-500/10 dark:text-violet-300">
                     {step.stepLabel}
                   </div>
@@ -58,9 +59,13 @@ export function Features({ copy }: FeaturesProps) {
                       </li>
                     ))}
                   </ul>
-                </div>
+                </ScrollReveal>
 
-                <div className="w-full lg:w-1/2">
+                <ScrollReveal
+                  variant="scale"
+                  delayMs={120}
+                  className="w-full lg:w-1/2"
+                >
                   <div className="overflow-hidden rounded-2xl border border-gray-200 bg-gray-950 shadow-xl shadow-gray-300/50 dark:border-gray-800 dark:bg-gray-900 dark:shadow-black/40">
                     <img
                       src={step.imageSrc}
@@ -72,7 +77,7 @@ export function Features({ copy }: FeaturesProps) {
                       className="h-auto w-full"
                     />
                   </div>
-                </div>
+                </ScrollReveal>
               </article>
             );
           })}
