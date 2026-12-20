@@ -1,4 +1,4 @@
-import { Check } from "lucide-react";
+import { Check, Crown, Layers, Sparkles, Sprout, type LucideIcon } from "lucide-react";
 import type { LandingCopy } from "@/content";
 import { ScrollReveal, type RevealVariant } from "../motion/ScrollReveal";
 
@@ -6,31 +6,35 @@ interface PrestigePricingProps {
   copy: LandingCopy["pricing"];
 }
 
+const TIER_ICONS: LucideIcon[] = [Sprout, Layers, Crown];
+
+function TierBadge({ index, highlighted }: { index: number; highlighted: boolean }) {
+  const Icon = TIER_ICONS[index] ?? Sparkles;
+  const tone = highlighted
+    ? "bg-white/15 text-white"
+    : "bg-lux-gold/15 text-lux-gold-deep dark:text-lux-gold";
+  return (
+    <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
+      <Icon className="h-5 w-5" aria-hidden="true" />
+    </span>
+  );
+}
+
 export function PrestigePricing({ copy }: PrestigePricingProps) {
   return (
     <section
       id="pricing"
-      className="scroll-mt-20 overflow-x-clip border-t border-stone-200 bg-[#FAF9F6] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#09090B]"
+      className="scroll-mt-20 overflow-x-clip bg-stone-50 px-5 py-14 transition-colors duration-200 sm:px-8 lg:py-20 dark:bg-[#0B0B0E]"
     >
       <div className="mx-auto max-w-6xl">
         <ScrollReveal
           variant="wipe-start"
-          className="mx-auto mb-16 max-w-3xl text-center"
+          className="mx-auto mb-14 max-w-3xl text-center"
         >
-          <div className="mb-4 inline-flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="h-px w-6 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-            />
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:text-[#C8A96E]">
-              {copy.badge}
-            </span>
-            <span
-              aria-hidden="true"
-              className="h-px w-6 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-            />
-          </div>
-          <h2 className="mb-4 font-serif text-3xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-[#141413] sm:text-4xl dark:text-stone-100">
+          <span className="mb-4 inline-flex rounded-full bg-lux-gold/10 px-3.5 py-1 text-xs font-semibold text-lux-gold-deep dark:bg-lux-gold/10 dark:text-lux-gold">
+            {copy.badge}
+          </span>
+          <h2 className="mb-4 text-3xl font-extrabold leading-tight ltr:tracking-tight rtl:tracking-normal text-stone-900 sm:text-4xl dark:text-white">
             {copy.title}
           </h2>
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
@@ -57,50 +61,73 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
                 className="flex"
               >
                 <div
-                  className={`relative flex w-full flex-col rounded-sm p-8 text-start transition-colors sm:p-9 ${
+                  className={`relative flex w-full flex-col rounded-3xl p-8 text-start transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9 ${
                     isHighlighted
-                      ? "border border-[#9A7B3E]/50 border-t-2 border-t-[#9A7B3E] bg-white shadow-md dark:border-[#C8A96E]/40 dark:border-t-[#C8A96E] dark:bg-[#141311] dark:shadow-none"
-                      : "border border-stone-200 bg-white/80 dark:border-stone-800 dark:bg-[#101012]"
+                      ? "bg-gradient-to-b from-[#1C2230] to-lux-ink ring-1 ring-lux-gold/40 text-white shadow-2xl shadow-lux-gold/20 lg:-my-4"
+                      : "border border-stone-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"
                   }`}
                 >
                   {isHighlighted && (
-                    <div className="mb-4 inline-flex w-fit items-center rounded-sm border border-[#9A7B3E]/40 bg-[#9A7B3E]/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:border-[#C8A96E]/40 dark:bg-[#C8A96E]/10 dark:text-[#C8A96E]">
+                    <div className="mb-5 inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
                       {copy.popularBadge}
                     </div>
                   )}
 
+                  <TierBadge index={index} highlighted={isHighlighted} />
+
                   <div className="mb-6">
-                    <h3 className="font-serif text-2xl font-bold text-[#141413] dark:text-stone-100">
+                    <h3
+                      className={`text-2xl font-bold ${
+                        isHighlighted ? "text-white" : "text-stone-900 dark:text-white"
+                      }`}
+                    >
                       {tier.name}
                     </h3>
-                    <p className="mt-1.5 text-sm text-[#9A7B3E] dark:text-[#C8A96E]">
+                    <p
+                      className={`mt-1.5 text-sm ${
+                        isHighlighted
+                          ? "text-stone-300"
+                          : "text-lux-gold-deep dark:text-lux-gold"
+                      }`}
+                    >
                       {tier.tagline}
                     </p>
                   </div>
 
-                  <div className="mb-5 flex flex-wrap items-baseline gap-2 border-b border-stone-200 pb-6 dark:border-stone-800">
-                    <span className="font-serif text-4xl font-bold text-[#141413] dark:text-stone-100">
+                  <div
+                    className={`mb-8 flex flex-wrap items-baseline gap-2 border-b pb-6 ${
+                      isHighlighted
+                        ? "border-white/20"
+                        : "border-stone-200 dark:border-white/10"
+                    }`}
+                  >
+                    <span
+                      className={`text-xl font-bold sm:text-2xl ${
+                        isHighlighted
+                          ? "text-lux-gold-light"
+                          : "text-stone-900 dark:text-white"
+                      }`}
+                    >
                       {tier.price}
                     </span>
-                    {tier.period && (
-                      <span className="text-sm text-stone-500 dark:text-stone-400">
-                        {tier.period}
-                      </span>
-                    )}
                   </div>
-
-                  <p className="mb-6 text-sm leading-relaxed text-stone-600 dark:text-stone-400">
-                    {tier.description}
-                  </p>
 
                   <ul className="mb-8 flex-1 space-y-3.5">
                     {tier.features.map((feature) => (
                       <li
                         key={feature}
-                        className="flex items-start gap-2.5 text-sm leading-relaxed text-stone-700 dark:text-stone-300"
+                        className={`flex items-start gap-2.5 text-sm leading-relaxed ${
+                          isHighlighted
+                            ? "text-white"
+                            : "text-stone-700 dark:text-stone-300"
+                        }`}
                       >
                         <Check
-                          className="mt-0.5 h-4 w-4 shrink-0 text-[#9A7B3E] dark:text-[#C8A96E]"
+                          className={`mt-0.5 h-4 w-4 shrink-0 ${
+                            isHighlighted
+                              ? "text-white"
+                              : "text-lux-gold-deep dark:text-lux-gold"
+                          }`}
                           aria-hidden="true"
                         />
                         <span>{feature}</span>
@@ -110,10 +137,10 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
 
                   <a
                     href={tier.ctaHref}
-                    className={`inline-flex min-h-[48px] w-full items-center justify-center rounded-sm px-5 py-3 text-sm font-semibold transition-colors ${
+                    className={`inline-flex min-h-[50px] w-full items-center justify-center rounded-full px-5 py-3 text-sm font-semibold transition-colors ${
                       isHighlighted
-                        ? "bg-[#141413] text-[#FAF9F6] hover:bg-stone-800 dark:bg-[#C8A96E] dark:text-[#09090B] dark:hover:bg-[#D8BC87]"
-                        : "border border-stone-300 bg-transparent text-stone-900 hover:border-[#9A7B3E] hover:text-[#9A7B3E] dark:border-stone-700 dark:text-stone-100 dark:hover:border-[#C8A96E] dark:hover:text-[#C8A96E]"
+                        ? "bg-lux-gold text-lux-ink hover:bg-lux-gold-light"
+                        : "border border-stone-300 bg-transparent text-stone-900 hover:border-lux-gold hover:text-lux-gold-deep dark:border-white/15 dark:text-white dark:hover:border-lux-gold/60 dark:hover:text-lux-gold"
                     }`}
                   >
                     {tier.ctaLabel}

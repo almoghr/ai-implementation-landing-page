@@ -1,4 +1,4 @@
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, Clock, Languages, ShieldCheck, type LucideIcon } from "lucide-react";
 import type { LandingCopy } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 import { ScrollReveal } from "../motion/ScrollReveal";
@@ -7,69 +7,69 @@ interface PrestigeCtaBannerProps {
   copy: LandingCopy["ctaBanner"];
 }
 
+const TRUST_ICONS: LucideIcon[] = [ShieldCheck, Clock, Languages];
+
+function TrustIcon({ index }: { index: number }) {
+  const Icon = TRUST_ICONS[index] ?? CheckCircle2;
+  return <Icon className="h-4 w-4 shrink-0 text-white" aria-hidden="true" />;
+}
+
 export function PrestigeCtaBanner({ copy }: PrestigeCtaBannerProps) {
   return (
     <section
       id="book-call"
-      className="scroll-mt-20 overflow-x-clip border-t border-stone-200 bg-[#F3F1EC] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#0C0C0E]"
+      className="scroll-mt-20 overflow-x-clip bg-white px-5 py-14 transition-colors duration-200 sm:px-8 lg:py-20 dark:bg-[#0E0E11]"
     >
       <ScrollReveal variant="zoom-pop">
-      <div className="mx-auto max-w-5xl rounded-sm border border-[#9A7B3E]/40 bg-white p-2 shadow-sm dark:border-[#C8A96E]/35 dark:bg-[#121214] dark:shadow-none">
-        <div className="rounded-sm border border-stone-200 px-6 py-14 text-center sm:px-14 sm:py-20 dark:border-stone-800/90">
-          <div className="mb-5 inline-flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="h-px w-8 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-            />
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:text-[#C8A96E]">
+        <div className="relative mx-auto max-w-5xl overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#0B0D12] via-[#1A1F2B] to-[#2B2418] px-6 py-16 text-center text-white shadow-2xl shadow-lux-gold/20 sm:px-14 sm:py-20">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-24 -start-24 h-72 w-72 rounded-full bg-white/20 blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -bottom-24 -end-24 h-72 w-72 rounded-full bg-lux-gold/30 blur-3xl"
+          />
+
+          <div className="relative">
+            <span className="mb-5 inline-flex rounded-full bg-white/15 px-3.5 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
               {copy.badge}
             </span>
-            <span
-              aria-hidden="true"
-              className="h-px w-8 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-            />
+
+            <h2 className="mx-auto mb-5 max-w-3xl text-3xl font-extrabold leading-tight ltr:tracking-tight rtl:tracking-normal sm:text-4xl">
+              {copy.title}
+            </h2>
+            <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-stone-300 sm:text-lg">
+              {copy.subtitle}
+            </p>
+
+            <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
+              <a
+                href={SITE_CONFIG.prestigeContactHref}
+                className="inline-flex min-h-[52px] items-center justify-center gap-2 rounded-full bg-lux-gold px-8 py-3 text-base font-semibold text-lux-ink shadow-lg transition-all hover:-translate-y-0.5 hover:bg-lux-gold-light"
+              >
+                <span>{copy.primaryCta}</span>
+                <ArrowRight className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
+              </a>
+
+              <a
+                href="#pricing"
+                className="inline-flex min-h-[52px] items-center justify-center rounded-full border border-white/40 px-7 py-3 text-base font-semibold text-white transition-colors hover:bg-white/10"
+              >
+                {copy.secondaryCta}
+              </a>
+            </div>
+
+            <ul className="mt-10 flex flex-col items-center justify-center gap-3 border-t border-white/20 pt-8 text-xs text-stone-300 sm:flex-row sm:flex-wrap sm:gap-7 sm:text-sm">
+              {copy.trustSignals.map((signal, index) => (
+                <li key={signal} className="inline-flex items-center gap-2">
+                  <TrustIcon index={index} />
+                  <span>{signal}</span>
+                </li>
+              ))}
+            </ul>
           </div>
-
-          <h2 className="mx-auto mb-5 max-w-3xl font-serif text-3xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-[#141413] sm:text-4xl dark:text-stone-100">
-            {copy.title}
-          </h2>
-          <p className="mx-auto mb-10 max-w-2xl text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
-            {copy.subtitle}
-          </p>
-
-          <div className="flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:items-center sm:gap-4">
-            <a
-              href={SITE_CONFIG.bookingUrl}
-              className="inline-flex min-h-[50px] items-center justify-center gap-2.5 rounded-sm bg-[#141413] px-8 py-3 text-sm font-semibold text-[#FAF9F6] transition-colors hover:bg-stone-800 sm:text-base dark:bg-[#C8A96E] dark:text-[#09090B] dark:hover:bg-[#D8BC87]"
-            >
-              <span>{copy.primaryCta}</span>
-              <ArrowRight
-                className="h-4 w-4 rtl:rotate-180"
-                aria-hidden="true"
-              />
-            </a>
-
-            <a
-              href="#pricing"
-              className="inline-flex min-h-[50px] items-center justify-center rounded-sm border border-stone-300 px-7 py-3 text-sm font-semibold text-stone-800 transition-colors hover:border-[#9A7B3E] hover:text-[#9A7B3E] sm:text-base dark:border-stone-700 dark:text-stone-200 dark:hover:border-[#C8A96E] dark:hover:text-[#C8A96E]"
-            >
-              {copy.secondaryCta}
-            </a>
-          </div>
-
-          <ul className="mt-10 flex flex-col items-center justify-center gap-3 border-t border-stone-200 pt-8 text-xs text-stone-600 sm:flex-row sm:flex-wrap sm:gap-7 sm:text-sm dark:border-stone-800 dark:text-stone-400">
-            {copy.trustSignals.map((signal) => (
-              <li key={signal} className="inline-flex items-center gap-2.5">
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 shrink-0 rotate-45 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-                />
-                <span>{signal}</span>
-              </li>
-            ))}
-          </ul>
         </div>
-      </div>
       </ScrollReveal>
     </section>
   );

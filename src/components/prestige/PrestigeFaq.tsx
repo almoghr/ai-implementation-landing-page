@@ -28,7 +28,7 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
   return (
     <section
       id="faq"
-      className="scroll-mt-20 overflow-x-clip border-t border-stone-200 bg-[#F3F1EC] px-5 py-20 transition-colors duration-200 sm:px-8 lg:py-28 dark:border-stone-800/90 dark:bg-[#0C0C0E]"
+      className="scroll-mt-20 overflow-x-clip bg-stone-50 px-5 py-14 transition-colors duration-200 sm:px-8 lg:py-20 dark:bg-[#0B0B0E]"
     >
       <script
         type="application/ld+json"
@@ -38,21 +38,11 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
       />
 
       <div className="mx-auto max-w-3xl">
-        <ScrollReveal variant="wipe-start" className="mb-14 text-center">
-          <div className="mb-4 inline-flex items-center gap-3">
-            <span
-              aria-hidden="true"
-              className="h-px w-6 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-            />
-            <span className="text-xs font-semibold uppercase tracking-widest text-[#9A7B3E] rtl:normal-case rtl:tracking-normal dark:text-[#C8A96E]">
-              {copy.badge}
-            </span>
-            <span
-              aria-hidden="true"
-              className="h-px w-6 bg-[#9A7B3E] dark:bg-[#C8A96E]"
-            />
-          </div>
-          <h2 className="mb-4 font-serif text-3xl font-bold leading-snug ltr:tracking-tight rtl:tracking-normal text-[#141413] sm:text-4xl dark:text-stone-100">
+        <ScrollReveal variant="wipe-start" className="mb-10 text-center">
+          <span className="mb-4 inline-flex rounded-full bg-lux-gold/10 px-3.5 py-1 text-xs font-semibold text-lux-gold-deep dark:bg-lux-gold/10 dark:text-lux-gold">
+            {copy.badge}
+          </span>
+          <h2 className="mb-4 text-3xl font-extrabold leading-tight ltr:tracking-tight rtl:tracking-normal text-stone-900 sm:text-4xl dark:text-white">
             {copy.title}
           </h2>
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">
@@ -60,7 +50,7 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
           </p>
         </ScrollReveal>
 
-        <div className="divide-y divide-stone-300/90 border-y border-stone-300/90 dark:divide-stone-800 dark:border-stone-800">
+        <div className="space-y-3">
           {copy.items.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `prestige-faq-panel-${index}`;
@@ -72,22 +62,31 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
                 variant={index % 2 === 0 ? "slide-start" : "slide-end"}
                 delayMs={index * 70}
               >
-                <div>
+                <div
+                  className={`rounded-2xl border px-6 transition-colors duration-300 ${
+                    isOpen
+                      ? "border-lux-gold/40 bg-white shadow-lg shadow-black/5 dark:border-lux-gold/30 dark:bg-white/[0.05]"
+                      : "border-stone-200 bg-white hover:border-stone-300 dark:border-white/10 dark:bg-white/[0.02] dark:hover:border-white/20"
+                  }`}
+                >
                   <button
                     id={buttonId}
                     type="button"
                     aria-expanded={isOpen}
                     aria-controls={panelId}
                     onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-start font-serif text-lg font-bold text-[#141413] transition-colors hover:text-[#9A7B3E] sm:text-xl dark:text-stone-100 dark:hover:text-[#C8A96E]"
+                    className="flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-6 py-5 text-start text-base font-semibold text-stone-900 sm:text-lg dark:text-white"
                   >
                     <span>{item.question}</span>
-                    <Plus
-                      className={`h-5 w-5 shrink-0 text-[#9A7B3E] transition-transform duration-300 ease-out motion-reduce:transition-none dark:text-[#C8A96E] ${
-                        isOpen ? "rotate-45" : ""
+                    <span
+                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-out motion-reduce:transition-none ${
+                        isOpen
+                          ? "rotate-45 bg-lux-ink text-white dark:bg-lux-gold dark:text-lux-ink"
+                          : "bg-stone-100 text-stone-600 dark:bg-white/10 dark:text-stone-300"
                       }`}
-                      aria-hidden="true"
-                    />
+                    >
+                      <Plus className="h-4 w-4" aria-hidden="true" />
+                    </span>
                   </button>
 
                   <div
@@ -102,7 +101,7 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
                     }`}
                   >
                     <div className="overflow-hidden">
-                      <p className="pb-6 pe-8 text-start text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
+                      <p className="pb-6 pe-10 text-start text-sm leading-relaxed text-stone-600 sm:text-base dark:text-stone-400">
                         {item.answer}
                       </p>
                     </div>

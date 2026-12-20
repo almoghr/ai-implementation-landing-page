@@ -3,6 +3,10 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 @theme {
+  --color-lux-ink: #0b0d12;
+  --color-lux-gold: #c9a96e;
+  --color-lux-gold-deep: #8a6a2f;
+  --color-lux-gold-light: #e4cc9a;
   --font-sans: "Heebo", system-ui, -apple-system, sans-serif;
   --font-serif: "Frank Ruhl Libre", Georgia, serif;
 }
@@ -24,7 +28,122 @@
   }
 
   :focus-visible {
-    outline: 2px solid #8b5cf6;
+    outline: 2px solid #8a6a2f;
     outline-offset: 2px;
+  }
+
+  html.dark :focus-visible {
+    outline-color: #c9a96e;
+  }
+
+  /* Accessibility menu settings (toggled by PrestigeAccessibilityMenu) */
+  html.a11y-font-1 {
+    font-size: 112.5%;
+  }
+
+  html.a11y-font-2 {
+    font-size: 125%;
+  }
+
+  html.a11y-contrast {
+    filter: contrast(1.35);
+  }
+
+  html.a11y-links a {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-thickness: 2px;
+  }
+
+  html.a11y-no-motion *,
+  html.a11y-no-motion *::before,
+  html.a11y-no-motion *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Anchor targets on the prestige page land below the sticky header. */
+.prestige-page [id] {
+  scroll-margin-top: calc(var(--prestige-header-h, 80px) + 16px);
+}
+
+/* Entrance animations for the legal dialog (disabled by reduced-motion via motion-safe:). */
+@keyframes legal-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes legal-rise {
+  from { opacity: 0; transform: translateY(24px) scale(0.98); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Hero entrance and button shine (disabled for reduced motion via motion-safe:). */
+@keyframes hero-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes hero-shine {
+  0%, 60% { transform: translateX(-160%); }
+  100% { transform: translateX(420%); }
+}
+
+/* Hero aurora: a slow, soft shift of the gold glow layers. */
+@keyframes aurora-drift {
+  0%, 100% { transform: translate3d(-4%, 0, 0) scale(1); opacity: 0.8; }
+  50% { transform: translate3d(4%, 3%, 0) scale(1.08); opacity: 1; }
+}
+
+/* Savings calculator sliders: gold thumb that reads on the dark calculator panel. */
+.calc-slider::-webkit-slider-runnable-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.calc-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  margin-top: -7px;
+  border-radius: 9999px;
+  border: 2px solid #0b0d12;
+  background: linear-gradient(135deg, #e4cc9a, #c9a96e);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.25);
+  transition: transform 150ms ease;
+}
+
+.calc-slider::-moz-range-track {
+  height: 8px;
+  border-radius: 9999px;
+  background: transparent;
+}
+
+.calc-slider::-moz-range-thumb {
+  width: 22px;
+  height: 22px;
+  border-radius: 9999px;
+  border: 2px solid #0b0d12;
+  background: linear-gradient(135deg, #e4cc9a, #c9a96e);
+  box-shadow: 0 0 0 4px rgba(201, 162, 39, 0.25);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .calc-slider:active::-webkit-slider-thumb {
+    transform: scale(1.12);
+  }
+}
+
+/* Scroll reveals start hidden. Printing must never show blank sections, so force every revealed block visible. */
+@media print {
+  .prestige-page [class*="opacity-0"] {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
   }
 }
