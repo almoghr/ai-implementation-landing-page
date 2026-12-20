@@ -61,7 +61,7 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
                 className="flex"
               >
                 <div
-                  className={`relative flex w-full flex-col rounded-3xl p-8 text-start transition-colors sm:p-9 ${
+                  className={`relative flex w-full flex-col rounded-3xl p-8 text-start transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9 ${
                     isHighlighted
                       ? "bg-gradient-to-b from-[#1C2230] to-lux-ink ring-1 ring-lux-gold/40 text-white shadow-2xl shadow-lux-gold/20 lg:-my-4"
                       : "border border-stone-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"

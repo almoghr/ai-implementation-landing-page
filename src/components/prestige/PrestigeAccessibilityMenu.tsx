@@ -113,7 +113,7 @@ export function PrestigeAccessibilityMenu({
     "inline-flex h-9 w-9 items-center justify-center rounded-full border border-stone-300 text-stone-700 transition-colors hover:border-lux-gold hover:text-lux-gold-deep disabled:cursor-not-allowed disabled:opacity-40 dark:border-white/15 dark:text-stone-200 dark:hover:text-lux-gold";
 
   return (
-    <div className="fixed bottom-4 end-4 z-[70] flex flex-col items-end">
+    <div className="flex flex-col items-end">
       {open && (
         <div
           id={panelId}

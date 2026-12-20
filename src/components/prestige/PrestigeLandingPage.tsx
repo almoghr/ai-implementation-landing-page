@@ -3,6 +3,7 @@ import { SITE_CONFIG } from "@/lib/site-config";
 import { ScrollProgressBar } from "../motion/ScrollProgressBar";
 import { useState } from "react";
 import { PrestigeAccessibilityMenu } from "./PrestigeAccessibilityMenu";
+import { PrestigeWhatsappButton } from "./PrestigeWhatsappButton";
 import { PrestigeContactForm } from "./PrestigeContactForm";
 import { PrestigeTestimonials } from "./PrestigeTestimonials";
 import { PrestigeCtaBanner } from "./PrestigeCtaBanner";
@@ -87,7 +88,10 @@ export function PrestigeLandingPage({
       {legalKind && (
         <PrestigeLegalDialog kind={legalKind} locale={locale} onClose={() => setLegalKind(null)} />
       )}
-      <PrestigeAccessibilityMenu locale={locale} />
+      <div className="fixed bottom-4 end-4 z-[70] flex flex-col items-end gap-3">
+        <PrestigeWhatsappButton locale={locale} />
+        <PrestigeAccessibilityMenu locale={locale} />
+      </div>
     </div>
   );
 }
