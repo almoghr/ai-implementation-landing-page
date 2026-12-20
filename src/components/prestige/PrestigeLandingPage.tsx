@@ -1,0 +1,78 @@
+import { getCopy, type Locale, type Theme } from "@/content";
+import { SITE_CONFIG } from "@/lib/site-config";
+import { PrestigeCtaBanner } from "./PrestigeCtaBanner";
+import { PrestigeFaq } from "./PrestigeFaq";
+import { PrestigeFeatures } from "./PrestigeFeatures";
+import { PrestigeFooter } from "./PrestigeFooter";
+import { PrestigeHero } from "./PrestigeHero";
+import { PrestigeNavbar } from "./PrestigeNavbar";
+import { PrestigePricing } from "./PrestigePricing";
+import { PrestigeTestimonials } from "./PrestigeTestimonials";
+
+interface PrestigeLandingPageProps {
+  locale: Locale;
+  theme: Theme;
+  onLocaleChange: (nextLocale: Locale) => void;
+  onToggleTheme: () => void;
+}
+
+export function PrestigeLandingPage({
+  locale,
+  theme,
+  onLocaleChange,
+  onToggleTheme,
+}: PrestigeLandingPageProps) {
+  const copy = getCopy(locale);
+  const homeHref = locale === "he" ? "/prestige" : "/prestige/en";
+
+  const organizationSchema = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: SITE_CONFIG.brandName,
+    url: `${SITE_CONFIG.siteUrl}${homeHref}`,
+    inLanguage: locale,
+    email: SITE_CONFIG.contactEmail,
+    telephone: SITE_CONFIG.contactPhone,
+    sameAs: [SITE_CONFIG.social.linkedin, SITE_CONFIG.social.github].filter(
+      Boolean,
+    ),
+  };
+
+  return (
+    <div className="min-h-screen bg-[#FAF9F6] text-[#141413] transition-colors duration-200 dark:bg-[#09090B] dark:text-stone-100">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(organizationSchema).replace(/</g, "\\u003c"),
+        }}
+      />
+      <PrestigeNavbar
+        copy={copy.nav}
+        homeHref={homeHref}
+        currentLocale={locale}
+        theme={theme}
+        onLocaleChange={onLocaleChange}
+        onToggleTheme={onToggleTheme}
+      />
+      <main>
+        <PrestigeHero
+          copy={copy.hero}
+          steps={copy.features.steps}
+          locale={locale}
+        />
+        <PrestigeFeatures copy={copy.features} />
+        <PrestigePricing copy={copy.pricing} />
+        <PrestigeFaq copy={copy.faq} locale={locale} />
+        <PrestigeTestimonials copy={copy.testimonials} />
+        <PrestigeCtaBanner copy={copy.ctaBanner} />
+      </main>
+      <PrestigeFooter
+        copy={copy.footer}
+        navCopy={copy.nav}
+        homeHref={homeHref}
+        currentLocale={locale}
+        onLocaleChange={onLocaleChange}
+      />
+    </div>
+  );
+}

@@ -1,13 +1,37 @@
 import { useEffect, useState } from "react";
 import { LandingPage } from "@/components/LandingPage";
-import { getCopy, getLocalePath, type Locale, type Theme } from "@/content";
+import { PrestigeLandingPage } from "@/components/prestige/PrestigeLandingPage";
+import { getCopy, type Locale, type Theme } from "@/content";
 
-function readLocaleFromLocation(): Locale {
+type RouteVariant = "default" | "prestige";
+
+interface RouteState {
+  variant: RouteVariant;
+  locale: Locale;
+}
+
+function readRouteFromLocation(): RouteState {
   if (typeof window === "undefined") {
-    return "he";
+    return { variant: "default", locale: "he" };
   }
   const path = window.location.pathname.toLowerCase();
-  return path === "/en" || path.startsWith("/en/") ? "en" : "he";
+  if (path === "/prestige/en" || path.startsWith("/prestige/en/")) {
+    return { variant: "prestige", locale: "en" };
+  }
+  if (path === "/prestige" || path.startsWith("/prestige/")) {
+    return { variant: "prestige", locale: "he" };
+  }
+  if (path === "/en" || path.startsWith("/en/")) {
+    return { variant: "default", locale: "en" };
+  }
+  return { variant: "default", locale: "he" };
+}
+
+function buildRoutePath(variant: RouteVariant, locale: Locale): string {
+  if (variant === "prestige") {
+    return locale === "he" ? "/prestige" : "/prestige/en";
+  }
+  return locale === "he" ? "/" : "/en";
 }
 
 function readInitialTheme(): Theme {
@@ -29,12 +53,12 @@ function setMetaContent(selector: string, content: string) {
 }
 
 export default function App() {
-  const [locale, setLocale] = useState<Locale>(readLocaleFromLocation);
+  const [route, setRoute] = useState<RouteState>(readRouteFromLocation);
   const [theme, setTheme] = useState<Theme>(readInitialTheme);
 
   useEffect(() => {
     const handlePopState = () => {
-      setLocale(readLocaleFromLocation());
+      setRoute(readRouteFromLocation());
     };
     window.addEventListener("popstate", handlePopState);
     return () => window.removeEventListener("popstate", handlePopState);
@@ -50,7 +74,7 @@ export default function App() {
   }, [theme]);
 
   useEffect(() => {
-    const copy = getCopy(locale);
+    const copy = getCopy(route.locale);
     document.documentElement.lang = copy.locale;
     document.documentElement.dir = copy.dir;
     document.title = copy.meta.title;
@@ -65,22 +89,33 @@ export default function App() {
     );
     setMetaContent('meta[name="twitter:title"]', copy.meta.title);
     setMetaContent('meta[name="twitter:description"]', copy.meta.description);
-  }, [locale]);
+  }, [route.locale]);
 
   const handleLocaleChange = (nextLocale: Locale) => {
-    if (nextLocale === locale) return;
-    const nextPath = getLocalePath(nextLocale);
+    if (nextLocale === route.locale) return;
+    const nextPath = buildRoutePath(route.variant, nextLocale);
     window.history.pushState({}, "", nextPath);
-    setLocale(nextLocale);
+    setRoute((prev) => ({ ...prev, locale: nextLocale }));
   };
 
   const handleToggleTheme = () => {
     setTheme((prev) => (prev === "dark" ? "light" : "dark"));
   };
 
+  if (route.variant === "prestige") {
+    return (
+      <PrestigeLandingPage
+        locale={route.locale}
+        theme={theme}
+        onLocaleChange={handleLocaleChange}
+        onToggleTheme={handleToggleTheme}
+      />
+    );
+  }
+
   return (
     <LandingPage
-      locale={locale}
+      locale={route.locale}
       theme={theme}
       onLocaleChange={handleLocaleChange}
       onToggleTheme={handleToggleTheme}
