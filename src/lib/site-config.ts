@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   /** Replace with your Calendly / Cal.com / CRM booking URL */
   bookingUrl: "#book-call",
   /** Contact placeholders (rendered with dir="ltr" inside RTL layouts) */
-  contactEmail: "hello@example.com",
+  contactEmail: "ai.implementation.alsh@gmail.com",
   contactPhone: "+972-50-000-0000",
   /** Optional POST endpoint for the contact form. Leave empty to open the visitor's email app instead. */
   contactFormEndpoint: "",

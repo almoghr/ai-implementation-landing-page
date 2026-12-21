@@ -19,7 +19,7 @@ export function PrestigeAbout({ copy }: PrestigeAboutProps) {
         <AiCircuitBackground />
       </div>
 
-      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="relative mx-auto grid max-w-6xl items-center gap-12 lg:grid-cols-[3fr_2fr] lg:gap-16">
         <ScrollReveal variant="wipe-start" className="text-start">
           <span className="mb-4 inline-flex rounded-full bg-lux-gold/10 px-3.5 py-1 text-xs font-semibold text-lux-gold-deep dark:text-lux-gold">
             {copy.badge}

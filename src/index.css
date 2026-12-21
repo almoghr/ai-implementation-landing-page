@@ -36,6 +36,17 @@
     outline-color: #c9a96e;
   }
 
+  /* Text selection in the site's gold palette (replaces the browser's default purple). */
+  ::selection {
+    background-color: #e4cc9a;
+    color: #0b0d12;
+  }
+
+  html.dark ::selection {
+    background-color: #8a6a2f;
+    color: #ffffff;
+  }
+
   /* Accessibility menu settings (toggled by PrestigeAccessibilityMenu) */
   html.a11y-font-1 {
     font-size: 112.5%;
