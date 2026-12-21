@@ -328,7 +328,7 @@
     },
     "legal": {
       "close": "Close",
-      "updated": "Last updated: [update date]",
+      "updated": "Last updated: December 21, 2026",
       "terms": {
         "title": "Terms of Service",
         "sections": [
@@ -556,8 +556,12 @@
     "badge": "About us",
     "title": "Technology meets the business world",
     "intro": [
-      "AI2Business was born from the combination of software development, business thinking, and artificial intelligence.",
-      "We believe technology should serve the business, not the other way around. That is why we don't stop at recommending existing AI tools. We define, develop, and implement solutions tailored to the unique needs of each business."
+      "AI2Business was founded with a vision to turn artificial intelligence into a powerful, accessible, and practical business tool for every company that wants to grow, become more efficient, and lead in its field.",
+      "Behind the company stands rich professional experience in the high-tech world: developing advanced software systems, working with large and leading organizations, understanding business processes, and building complex technological solutions.",
+      "Our distinction is the combination of deep technological expertise, broad business vision, and out-of-the-box thinking. We know how to identify the challenges facing you, find opportunities for improvement, and turn them into smart, precise solutions tailored to your business needs.",
+      "We don't stop at recommending AI tools. We accompany you from the stage of defining needs and understanding requirements, through development and implementation, all the way to integrating the technology into your day-to-day work.",
+      "Our goal is to save you time, reduce costs, increase profitability, and let you focus on what you do best: managing and growing your business.",
+      "Because for us, artificial intelligence is not the goal. It is the way to make your business smarter, more efficient, and more successful."
     ],
     "strengths": [
       "Professional software development experience",
