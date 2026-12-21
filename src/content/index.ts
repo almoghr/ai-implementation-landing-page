@@ -11,6 +11,7 @@ function fillPlaceholders(value: unknown): unknown {
     return value
       .replaceAll("{brandName}", SITE_CONFIG.brandName)
       .replaceAll("{contactEmail}", SITE_CONFIG.contactEmail)
+      .replaceAll("{contactPhone}", SITE_CONFIG.contactPhone)
       .replaceAll("{year}", currentYear);
   }
   if (Array.isArray(value)) return value.map(fillPlaceholders);

@@ -1,8 +1,39 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
 import { getCopy, type Locale } from "@/content";
+import { SITE_CONFIG } from "@/lib/site-config";
 
 export type LegalKind = "terms" | "privacy";
+
+const CONTACT_LINK_CLASS =
+  "font-medium text-lux-gold-deep underline underline-offset-4 hover:text-lux-gold dark:text-lux-gold dark:hover:text-lux-gold-light";
+
+function escapeRegExp(value: string) {
+  return value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
+// Turns the contact email and phone in a legal paragraph into mailto / tel links.
+function linkifyContacts(text: string) {
+  const { contactEmail, contactPhone } = SITE_CONFIG;
+  const pattern = new RegExp(`(${escapeRegExp(contactEmail)}|${escapeRegExp(contactPhone)})`, "g");
+  return text.split(pattern).map((part, index) => {
+    if (part === contactEmail) {
+      return (
+        <a key={index} href={`mailto:${contactEmail}`} dir="ltr" className={CONTACT_LINK_CLASS}>
+          {part}
+        </a>
+      );
+    }
+    if (part === contactPhone) {
+      return (
+        <a key={index} href={`tel:${contactPhone}`} dir="ltr" className={CONTACT_LINK_CLASS}>
+          {part}
+        </a>
+      );
+    }
+    return part;
+  });
+}
 
 interface PrestigeLegalDialogProps {
   kind: LegalKind;
@@ -97,7 +128,7 @@ export function PrestigeLegalDialog({ kind, locale, onClose }: PrestigeLegalDial
               <div className="space-y-3 ps-10">
                 {section.body.map((paragraph, paragraphIndex) => (
                   <p key={paragraphIndex} className="text-sm leading-7 text-stone-600 dark:text-stone-300">
-                    {paragraph}
+                    {linkifyContacts(paragraph)}
                   </p>
                 ))}
               </div>
