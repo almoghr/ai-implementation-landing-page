@@ -3,14 +3,17 @@
  * Replace these values with your real domain, booking link, and contact details before launch.
  */
 
+/** Injected by Vite from vite.config.ts. */
+declare const __SITE_URL__: string;
+
 /** The one place the phone number lives. Email, tel: links, and the WhatsApp link all read from here or from SITE_CONFIG. */
 const CONTACT_PHONE = "+972509547068";
 
 export const SITE_CONFIG = {
   /** Replace with your final brand name (e.g., "Ram AI" / "AI Flow") */
   brandName: "AI2Business",
-  /** Replace with your production domain (no trailing slash) */
-  siteUrl: "https://example.com",
+  /** Production domain (no trailing slash). Set in vite.config.ts (DEFAULT_SITE_URL, or VITE_SITE_URL at build time). */
+  siteUrl: __SITE_URL__,
   /** Replace with your Calendly / Cal.com / CRM booking URL */
   bookingUrl: "#book-call",
   /** Contact details (rendered with dir="ltr" inside RTL layouts) */
