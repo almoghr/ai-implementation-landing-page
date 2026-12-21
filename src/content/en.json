@@ -383,7 +383,7 @@
           {
             "heading": "Contact",
             "body": [
-              "Questions about these terms: {contactEmail}."
+              "Questions about these terms: {contactEmail} or by phone at {contactPhone}."
             ]
           }
         ]
@@ -437,7 +437,7 @@
           {
             "heading": "Your rights",
             "body": [
-              "Under Israel's Protection of Privacy Law, 5741-1981, you may request to see, correct or delete information held about you. Requests: {contactEmail}."
+              "Under Israel's Protection of Privacy Law, 5741-1981, you may request to see, correct or delete information held about you. Requests: {contactEmail} or by phone at {contactPhone}."
             ]
           },
           {
@@ -550,7 +550,7 @@
       }
     },
     "ctaLabel": "Discover how to save in your business",
-    "disclaimer": "Results show the value of freed-up working time: a productivity estimate, not guaranteed financial savings. Freed-up time does not necessarily translate into lower expenses. The calculation excludes implementation and maintenance costs."
+    "disclaimer": "The figures shown are based on estimates and general working assumptions. They are for illustration only and are not a commitment to savings, a return on investment, or a specific business result. Actual results may vary depending on your business characteristics and how the solution is implemented."
   },
   "about": {
     "badge": "About us",
