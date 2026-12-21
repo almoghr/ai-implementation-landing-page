@@ -9,9 +9,11 @@ export const SITE_CONFIG = {
   siteUrl: "https://example.com",
   /** Replace with your Calendly / Cal.com / CRM booking URL */
   bookingUrl: "#book-call",
-  /** Contact placeholders (rendered with dir="ltr" inside RTL layouts) */
+  /** Contact details (rendered with dir="ltr" inside RTL layouts) */
   contactEmail: "ai.implementation.alsh@gmail.com",
-  contactPhone: "+972-50-000-0000",
+  contactPhone: "+9720509547068",
+  /** WhatsApp chat link (digits only with country code for wa.me) */
+  whatsappUrl: "https://wa.me/972509547068",
   /** Optional POST endpoint for the contact form. Leave empty to open the visitor's email app instead. */
   contactFormEndpoint: "",
   /** Where prestige-page CTAs send visitors: the contact form section. */

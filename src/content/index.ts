@@ -32,7 +32,7 @@ export function getCopy(locale: Locale): LandingCopy {
 }
 
 export function getLocalePath(locale: Locale): string {
-  return locale === "he" ? "/classic" : "/classic/en";
+  return locale === "he" ? "/" : "/en";
 }
 
 /** Replaces {name} placeholders in a text template, e.g. "{n} of {total}". */

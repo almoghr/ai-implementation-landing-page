@@ -21,8 +21,6 @@ interface ContactValues {
 type ContactErrors = Partial<Record<"name" | "email" | "message" | "consent", string>>;
 type SubmitStatus = "idle" | "sending" | "success" | "mailto" | "error";
 
-const whatsappNumber = SITE_CONFIG.contactPhone.replace(/\D/g, "");
-
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const EMPTY_VALUES: ContactValues = {
@@ -179,7 +177,7 @@ export function PrestigeContactForm({ locale }: PrestigeContactFormProps) {
                 </li>
                 <li>
                   <a
-                    href={`https://wa.me/${whatsappNumber}`}
+                    href={SITE_CONFIG.whatsappUrl}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex items-center gap-3 transition-colors hover:text-lux-gold-deep dark:hover:text-lux-gold"
