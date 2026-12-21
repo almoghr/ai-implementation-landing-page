@@ -129,7 +129,7 @@ export function PrestigeFooter({
                 </a>
               </li>
               <li className="pt-2">
-                <span className="me-2 text-xs text-stone-500">
+                <span className="me-2 text-xs text-stone-600 dark:text-stone-400">
                   {copy.languageLabel}:
                 </span>
                 <a
@@ -149,7 +149,7 @@ export function PrestigeFooter({
           </div>
         </div>
 
-        <div className="mt-12 border-t border-stone-200 pt-6 text-center text-xs text-stone-500 dark:border-white/10">
+        <div className="mt-12 border-t border-stone-200 pt-6 text-center text-xs text-stone-600 dark:border-white/10 dark:text-stone-400">
           <p>&copy; {copy.copyright}</p>
         </div>
       </div>
