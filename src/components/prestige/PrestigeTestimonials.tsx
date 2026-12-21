@@ -107,13 +107,15 @@ export function PrestigeTestimonials({ copy, locale }: PrestigeTestimonialsProps
           <p className="text-base leading-relaxed text-stone-600 sm:text-lg dark:text-stone-400">{copy.subtitle}</p>
         </ScrollReveal>
 
-        <ScrollReveal
-          variant="slide-end"
-          delayMs={60}
-          className="mx-auto mb-10 max-w-3xl rounded-2xl border border-lux-gold/40 bg-lux-gold/10 px-5 py-4 text-start text-sm text-stone-900 dark:border-lux-gold/30 dark:text-stone-300"
-        >
-          {copy.placeholderNotice}
-        </ScrollReveal>
+        {copy.placeholderNotice && (
+          <ScrollReveal
+            variant="slide-end"
+            delayMs={60}
+            className="mx-auto mb-10 max-w-3xl rounded-2xl border border-lux-gold/40 bg-lux-gold/10 px-5 py-4 text-start text-sm text-stone-900 dark:border-lux-gold/30 dark:text-stone-300"
+          >
+            {copy.placeholderNotice}
+          </ScrollReveal>
+        )}
 
         <ScrollReveal variant="rise">
           <div
@@ -134,7 +136,7 @@ export function PrestigeTestimonials({ copy, locale }: PrestigeTestimonialsProps
                   aria-label={formatText(labels.slide, { n: i + 1, total })}
                   className={`${slideWidthClass} shrink-0 snap-start px-2 pb-1`}
                 >
-                  <figure className="flex h-full flex-col justify-between rounded-3xl border border-dashed border-stone-300 bg-stone-50/60 p-7 text-start sm:p-8 dark:border-white/15 dark:bg-white/[0.03]">
+                  <figure className="flex h-full flex-col justify-between rounded-3xl border border-stone-200 bg-stone-50/60 p-7 text-start sm:p-8 dark:border-white/10 dark:bg-white/[0.03]">
                     <div>
                       <span
                         aria-hidden="true"
@@ -149,7 +151,7 @@ export function PrestigeTestimonials({ copy, locale }: PrestigeTestimonialsProps
                     <figcaption className="border-t border-stone-200 pt-5 dark:border-white/10">
                       <p className="font-bold text-stone-900 dark:text-white">{item.name}</p>
                       <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">
-                        {item.role} · {item.company}
+                        {item.company ? `${item.role} · ${item.company}` : item.role}
                       </p>
                     </figcaption>
                   </figure>

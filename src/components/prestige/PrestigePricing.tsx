@@ -14,7 +14,7 @@ function TierBadge({ index, highlighted }: { index: number; highlighted: boolean
     ? "bg-white/15 text-white"
     : "bg-lux-gold/15 text-lux-gold-deep dark:text-lux-gold";
   return (
-    <span className={`mb-5 flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
+    <span className={`flex h-11 w-11 items-center justify-center rounded-xl ${tone}`}>
       <Icon className="h-5 w-5" aria-hidden="true" />
     </span>
   );
@@ -63,27 +63,27 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
                 <div
                   className={`relative flex w-full flex-col rounded-3xl p-8 text-start transition-all duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-9 ${
                     isHighlighted
-                      ? "bg-gradient-to-b from-[#1C2230] to-lux-ink ring-1 ring-lux-gold/40 text-white shadow-2xl shadow-lux-gold/20 lg:-my-4"
+                      ? "bg-gradient-to-b from-[#1C2230] to-lux-ink ring-1 ring-lux-gold/40 text-white shadow-2xl shadow-lux-gold/20"
                       : "border border-stone-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"
                   }`}
                 >
-                  <TierBadge index={index} highlighted={isHighlighted} />
+                  <div className="mb-5 flex items-center justify-between gap-3">
+                    <TierBadge index={index} highlighted={isHighlighted} />
+                    {isHighlighted && (
+                      <span className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
+                        {copy.popularBadge}
+                      </span>
+                    )}
+                  </div>
 
                   <div className="mb-6">
-                    <div className="flex items-start justify-between gap-3">
-                      <h3
-                        className={`text-2xl font-bold ${
-                          isHighlighted ? "text-white" : "text-stone-900 dark:text-white"
-                        }`}
-                      >
-                        {tier.name}
-                      </h3>
-                      {isHighlighted && (
-                        <span className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
-                          {copy.popularBadge}
-                        </span>
-                      )}
-                    </div>
+                    <h3
+                      className={`text-2xl font-bold ${
+                        isHighlighted ? "text-white" : "text-stone-900 dark:text-white"
+                      }`}
+                    >
+                      {tier.name}
+                    </h3>
                     <p
                       className={`mt-1.5 text-sm ${
                         isHighlighted

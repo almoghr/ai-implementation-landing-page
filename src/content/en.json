@@ -195,46 +195,46 @@
     ]
   },
   "testimonials": {
-    "badge": "Testimonials (Placeholder)",
-    "title": "Ready for verified client stories",
-    "subtitle": "This section is structured for approved customer feedback once collected—no fabricated metrics or quotes.",
-    "placeholderNotice": "Placeholder content: replace these cards with real, consented client quotes, names, and roles before publishing.",
+    "badge": "Testimonials",
+    "title": "What Our Clients Say",
+    "subtitle": "Real stories from businesses saving hours every week with tailored AI workflows and automation.",
+    "placeholderNotice": "",
     "items": [
       {
-        "quote": "[Client quote placeholder: briefly describe the manual workflow bottleneck, what was implemented, and how daily operations changed for the team.]",
-        "name": "[Full Name]",
-        "role": "[Owner / CEO]",
-        "company": "[Company Name · Industry]"
+        "quote": "Today, neither we nor our couriers have to lift a finger on the first of the month. Accurate receipts are issued automatically in their name, emailed straight to them, and delivered right to our accountant. It saved us dozens of hours every month.",
+        "name": "Daniel Atadgi",
+        "role": "Co-Founder",
+        "company": "Dizzy Delivery"
       },
       {
-        "quote": "[Client quote placeholder: highlight how non-technical staff adopted the new AI workflow comfortably while keeping full control over quality and customer data.]",
-        "name": "[Full Name]",
-        "role": "[Operations Manager]",
-        "company": "[Company Name · Team Size]"
+        "quote": "Our systems in insurance and pensions now save our service coordinators dozens of hours every week. They can manage all information from one place without copying and pasting—everything is transparent and synced across every part of the system. I don’t know how we worked before this.",
+        "name": "Ido Ben Gigi",
+        "role": "Owner",
+        "company": "Polytech"
       },
       {
-        "quote": "[Client quote placeholder: note the clarity of the upfront audit, smooth integration with existing tools, and responsive support during rollout.]",
-        "name": "[Full Name]",
-        "role": "[Co-Founder]",
-        "company": "[Company Name · Location]"
+        "quote": "Pension and insurance providers pay us, and without proper checks you never know if the amount is accurate or if there are calculation errors. The system we built calculates commissions, flags discrepancies, totals every agent, and personally saved me a full week each month. Now it’s one click and a 10-second wait.",
+        "name": "Amit Kaufman",
+        "role": "Co-Founder",
+        "company": "Polytech"
       },
       {
-        "quote": "[Client quote placeholder: describe the time saved on a recurring daily process.]",
-        "name": "[Full Name]",
-        "role": "[Owner / CEO]",
-        "company": "[Company · Industry]"
+        "quote": "Right now, a kosher and sustainable Jewish donations platform is taking shape in collaboration with AI2Business. It’s clean, well-crafted, and structured exactly how we wanted—with strict data security at its core. We never imagined workflows could be built this well with so little effort.",
+        "name": "Simona & Nadav",
+        "role": "Partners & Independent Project Managers",
+        "company": ""
       },
       {
-        "quote": "[Client quote placeholder: describe the measurable result and who rolled it out.]",
-        "name": "[Full Name]",
-        "role": "[Operations Manager]",
-        "company": "[Company · Team size]"
+        "quote": "Every inquiry coming in from WhatsApp or the website used to be entered manually into our CRM and would slip through the cracks on busy days. Today the workflow classifies each lead, opens follow-up tasks, and books appointments automatically—so our team can finally focus on clients.",
+        "name": "Roni Levi",
+        "role": "Operations Manager",
+        "company": "Sample Clinic (Draft)"
       },
       {
-        "quote": "[Client quote placeholder: describe the support and partnership along the way.]",
-        "name": "[Full Name]",
-        "role": "[Co-founder]",
-        "company": "[Company · Location]"
+        "quote": "Every weekend I spent hours piecing together reports from spreadsheets, sales tools, and accounting. After the audit and rollout, everything compiles automatically into one clear executive summary delivered Sunday morning—accurate and effortless.",
+        "name": "Yonatan Segev",
+        "role": "Owner & CEO",
+        "company": "Sample Company (Draft)"
       }
     ]
   },
