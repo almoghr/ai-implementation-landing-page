@@ -67,22 +67,23 @@ export function PrestigePricing({ copy }: PrestigePricingProps) {
                       : "border border-stone-200 bg-white dark:border-white/10 dark:bg-white/[0.03]"
                   }`}
                 >
-                  {isHighlighted && (
-                    <div className="mb-5 inline-flex w-fit items-center rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
-                      {copy.popularBadge}
-                    </div>
-                  )}
-
                   <TierBadge index={index} highlighted={isHighlighted} />
 
                   <div className="mb-6">
-                    <h3
-                      className={`text-2xl font-bold ${
-                        isHighlighted ? "text-white" : "text-stone-900 dark:text-white"
-                      }`}
-                    >
-                      {tier.name}
-                    </h3>
+                    <div className="flex items-start justify-between gap-3">
+                      <h3
+                        className={`text-2xl font-bold ${
+                          isHighlighted ? "text-white" : "text-stone-900 dark:text-white"
+                        }`}
+                      >
+                        {tier.name}
+                      </h3>
+                      {isHighlighted && (
+                        <span className="shrink-0 whitespace-nowrap rounded-full bg-white/15 px-3 py-1 text-xs font-semibold text-white ring-1 ring-white/25">
+                          {copy.popularBadge}
+                        </span>
+                      )}
+                    </div>
                     <p
                       className={`mt-1.5 text-sm ${
                         isHighlighted

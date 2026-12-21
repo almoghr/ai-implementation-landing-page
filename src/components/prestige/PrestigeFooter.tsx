@@ -20,7 +20,6 @@ export function PrestigeFooter({
   onOpenLegal,
 }: PrestigeFooterProps) {
   const nextLocale: Locale = currentLocale === "he" ? "en" : "he";
-  const whatsappNumber = SITE_CONFIG.contactPhone.replace(/\D/g, "");
   const whatsappLabel = getCopy(currentLocale).ui.contact.whatsapp;
   const switchHref = currentLocale === "he" ? "/en" : "/";
 
@@ -118,7 +117,7 @@ export function PrestigeFooter({
               </li>
               <li>
                 <a
-                  href={`https://wa.me/${whatsappNumber}`}
+                  href={SITE_CONFIG.whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 transition-colors hover:text-lux-gold-deep dark:hover:text-lux-gold"

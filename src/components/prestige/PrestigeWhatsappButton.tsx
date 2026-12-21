@@ -8,11 +8,10 @@ interface PrestigeWhatsappButtonProps {
 
 export function PrestigeWhatsappButton({ locale }: PrestigeWhatsappButtonProps) {
   const label = getCopy(locale).ui.contact.whatsapp;
-  const number = SITE_CONFIG.contactPhone.replace(/\D/g, "");
 
   return (
     <a
-      href={`https://wa.me/${number}`}
+      href={SITE_CONFIG.whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}

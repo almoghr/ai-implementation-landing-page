@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Plus } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import type { LandingCopy, Locale } from "@/content";
 import { ScrollReveal } from "../motion/ScrollReveal";
 
@@ -79,13 +79,28 @@ export function PrestigeFaq({ copy, locale }: PrestigeFaqProps) {
                   >
                     <span>{item.question}</span>
                     <span
-                      className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-all duration-300 ease-out motion-reduce:transition-none ${
+                      className={`relative flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors duration-300 ease-out motion-reduce:transition-none ${
                         isOpen
-                          ? "rotate-45 bg-lux-ink text-white dark:bg-lux-gold dark:text-lux-ink"
+                          ? "bg-lux-ink text-white dark:bg-lux-gold dark:text-lux-ink"
                           : "bg-stone-100 text-stone-600 dark:bg-white/10 dark:text-stone-300"
                       }`}
                     >
-                      <Plus className="h-4 w-4" aria-hidden="true" />
+                      <Plus
+                        className={`h-4 w-4 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+                          isOpen
+                            ? "rotate-90 scale-75 opacity-0"
+                            : "rotate-0 scale-100 opacity-100"
+                        }`}
+                        aria-hidden="true"
+                      />
+                      <Minus
+                        className={`absolute h-4 w-4 transition-[opacity,transform] duration-300 ease-out motion-reduce:transition-none ${
+                          isOpen
+                            ? "rotate-0 scale-100 opacity-100"
+                            : "-rotate-90 scale-75 opacity-0"
+                        }`}
+                        aria-hidden="true"
+                      />
                     </span>
                   </button>
 

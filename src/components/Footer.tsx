@@ -1,4 +1,4 @@
-import { Globe, Mail, Phone, Sparkles } from "lucide-react";
+import { Globe, Mail, MessageCircle, Phone, Sparkles } from "lucide-react";
 import type { LandingCopy, Locale } from "@/content";
 import { SITE_CONFIG } from "@/lib/site-config";
 
@@ -96,6 +96,21 @@ export function Footer({
                     className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400"
                     aria-hidden="true"
                   />
+                  <span dir="ltr">{SITE_CONFIG.contactPhone}</span>
+                </a>
+              </li>
+              <li>
+                <a
+                  href={SITE_CONFIG.whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 transition-colors hover:text-gray-900 dark:hover:text-white"
+                >
+                  <MessageCircle
+                    className="h-4 w-4 shrink-0 text-violet-600 dark:text-violet-400"
+                    aria-hidden="true"
+                  />
+                  <span>WhatsApp</span>
                   <span dir="ltr">{SITE_CONFIG.contactPhone}</span>
                 </a>
               </li>
